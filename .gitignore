@@ -6,3 +6,9 @@
 *.til
 FamilyBudget
 *.dSYM/
+
+# build artifacts
+tweak/.theos/
+tweak/packages/
+*.deb
+tweak/

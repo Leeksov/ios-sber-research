@@ -1,106 +1,91 @@
-# SberBank iOS Anti-Fraud / RASP Research — «Семейный бюджет» (FamilyBudget) 17.7.0
+# SberBank iOS Anti-Fraud & RASP Research
 
-Reverse-engineering research of the runtime protection stack (RASP/anti-fraud) in
-**SberBank "Family Budget" iOS app, v17.7.0 (Internal Beta, build 639)**.
+Reverse engineering of the runtime-protection and anti-fraud stack in
+**SberBank «Семейный бюджет» (FamilyBudget) v17.7.0, Internal Beta build 639**.
 
 | | |
 |---|---|
-| Binary | `FamilyBudget.app/FamilyBudget` (arm64, ~414 MB) |
-| Version | `CFBundleShortVersionString` = 17.7.0, `CFBundleVersion` = 639 |
-| Bundle ID | `org.acc.help` (deliberately non-descriptive — internal beta distribution) |
-| SHA-256 | `07795e9435e9300923521d40680ee5da1f770837c038f45be0565afb0694dbbe` |
-| Tooling | IDA Pro 9 + ida-multi-mcp, `otool -oV` |
+| Target | `FamilyBudget.app` (arm64, 414 MB, 1.4 M functions) |
+| Version | 17.7.0 (639), bundle id `org.acc.help` |
+| Provisioning | enterprise, *AISROK KAZAKHSTAN, TOO*, expires 2027 |
+| Tooling | IDA Pro 9 + MCP, `otool`, fishhook runtime tracer (roothide) |
+| Method | static RE → runtime verification on a jailbroken iPhone 15 Pro Max |
 
-> Educational research. No bypass tooling is shipped in this repo.
+> Educational research on a locally obtained build. No bypass tooling is published.
 
-## TL;DR
+## Executive summary
 
-The app embeds an in-house **device-fingerprinting / fraud-monitoring SDK** (the `FP*`
-ObjC class family, Rust core) wired into the app through an obfuscated Swift bridge
-implementing the `RSTFraudMonSDKInterface` protocol (SberTech "FraudMon"). Key facts:
+1. **RASP = telemetry-only.** All security checks (jailbreak, Frida, debugger)
+   feed a numeric metric — **no local kill switch** (verified at runtime: zero
+   `exit`/`abort` calls with a tweak loaded; enforcement is server-side).
+2. **Jailbreak detection is a 6-bit bitmask** hidden behind innocent selector
+   names (`ifFullScreenEnabled` = JB probe, `isCalendarEnabled` = sandbox-escape
+   write test, `isFormatterInitialized:` = Frida port probe).
+3. **Rootless jailbreaks are not detected** — `/var/jb` and friends appear
+   nowhere; every probe is a rootful path. Confirmed empirically on roothide.
+4. **Frida**: TCP probe of `127.0.0.1:27042` + dyld-image scan for the
+   substring `frida`. **Anti-debug**: `sysctl(KERN_PROC) P_TRACED` disguised as
+   `FPScreenInfoProvider`.
+5. **108-metric device fingerprint** (full key table recovered) is HMAC-signed
+   (`BZCrypto`, fallback key `TestKey`) and attached to ordinary API requests
+   as a header.
+6. **Encrypted "rpl" string pools** decrypted before `main()` — reversed both
+   formulas, static decryptor included. Pools exposed a second layer:
+   InjectionIII detection, dylib allow-list checks, `appCompromised` verdicts.
+7. **SberArchive** module packs: AES-256-CBC, build-global plaintext password,
+   PNG-LSB stego mode — fully traced at runtime; the main pack decrypts to a
+   GRDB messenger database image.
+8. **Analytics**: Yandex AppMetrica with two API keys — one of them
+   (`e6b66be8…`) is the FraudMon reporter; payloads are
+   protobuf → *padded* gzip → per-request AES.
 
-1. **Jailbreak detection is a 6-bit bitmask** hidden behind a chain of misleadingly
-   named selectors (`ifAdvertiserIdEnabled` → see
-   [findings/01-jailbreak-bitmask.md](findings/01-jailbreak-bitmask.md)).
-   **Rootless jailbreaks (Dopamine/palera1n, `/var/jb`) are NOT detected** — zero
-   occurrences of rootless markers anywhere in the binary.
-2. **Frida is detected twice**: a TCP `connect()` to `127.0.0.1:27042` (frida-server
-   default port) and a `_dyld_image_count()`/`_dyld_get_image_name()` scan for the
-   substring `"frida"` in loaded images. Anti-debug = `sysctl(KERN_PROC_PID)`
-   `P_TRACED` check disguised as `FPScreenInfoProvider` (metric `Debugger`).
-3. The security checks are **telemetry-only**: results are packed into numeric
-   metrics (full 108-key table recovered — including 26 remote-control/messenger
-   app-install detectors and an `Emulator` stub), JSON-serialized, **HMAC-signed**
-   with a key from SDK configuration (fallback constant `"TestKey"`) via `BZCrypto`
-   (Bi.Zone) and attached **as an HTTP header to the app's own requests** (header
-   name runtime-decoded). No local kill-switch was observed — enforcement is
-   server-side.
-4. **Encrypted "rpl" string pools** decrypted before `main()` in an ObjC `+load` —
-   fully reversed + working static decryptor (`scripts/decrypt_rpl_pool.py`).
-   Decryption exposed a **second protection layer**: InjectionIII detection,
-   dylib allow-list checks ("Dylib Checks Failed Lib"), `appCompromised` verdicts,
-   and the **SberArchive** module pipeline (AES + PNG-LSB steganography via CDN).
-5. **Bundle** (`findings/08`): enterprise provisioning under
-   *AISROK KAZAKHSTAN, TOO* (`ProvisionsAllDevices`, expires 2027); the
-   CallDirectory extension carries a second, unstripped **Bi.Zone** SDK that
-   downloads fraud-call block verdicts.
-6. Massive **name obfuscation**: security selectors carry deliberately innocent
-   names; bridge classes use CJK identifiers (`吾马艾杰艾娜诶比西吉屁JO比西吉屁`)
-   and word-salad Swift names (`WordsimprovingBellies`, …). FP core is
-   **Rust** (`__rust` calling convention).
+## Findings
 
-## Repository layout
+| # | File | Topic |
+|---|---|---|
+| 00 | [architecture](findings/00-architecture.md) | FP\* SDK component map, provider graph, `RSTFraudMonSDKInterface` bridge |
+| 01 | [jailbreak-bitmask](findings/01-jailbreak-bitmask.md) | the 6-bit detection bitmask, full path lists, rootless gap |
+| 02 | [frida-detection](findings/02-frida-detection.md) | sysctl P_TRACED, port 27042, dyld scan + runtime verification |
+| 03 | [report-pipeline](findings/03-report-pipeline.md) | all 108 metric keys, 26 install-detection apps, HMAC signing |
+| 04 | [obfuscation](findings/04-obfuscation.md) | lying selectors, CJK classes, word-salad names, Rust core |
+| 05 | [not-rasp](findings/05-not-rasp.md) | anti-findings: bizone UI, AppMetrica JB check, Crashlytics |
+| 06 | [transport](findings/06-transport.md) | fingerprint-as-header, runtime-decoded header names |
+| 07 | [strings-pool](findings/07-strings-pool.md) | rpl pools: formulas, FilesBundle delivery chain |
+| 08 | [bundle-extensions](findings/08-bundle-and-extensions.md) | provisioning, CallDirectory/Bi.Zone, encrypted push-UI packs |
+| 09 | [sberarchive-crypto](findings/09-sberarchive-crypto.md) | AES/PBKDF params, hardcoded password, CDN check |
+| 10 | [pack-format](findings/10-pack-format.md) | container header, runtime crack, GRDB payload, Firebase crash bug |
+| 11 | [analytics-content](findings/11-analytics-content.md) | endpoints, wire format, decoded event payloads |
 
-```
-findings/
-  00-architecture.md          — FP* SDK component map & data flow
-  01-jailbreak-bitmask.md     — the 6-bit detection bitmask, full path lists, rootless gap
-  02-frida-detection.md       — sysctl P_TRACED anti-debug + port 27042 + dyld scan
-  03-report-pipeline.md       — report types 0–3, full 108-metric table, HMAC signing
-  04-obfuscation.md           — naming tricks, CJK classes, Rust core
-  05-not-rasp.md              — things that look like protection but aren't
-  06-transport.md             — fingerprint-as-header, runtime-decoded header name
-  07-strings-pool.md          — "rpl" encrypted string pools + static decryptor
-  08-bundle-and-extensions.md — provisioning, CallDirectory/Bi.Zone, resource packs
-  09-sberarchive-crypto.md    — AES-256-CBC + PBKDF2(10k), hardcoded pack password
-ida/
-  address-map.md              — every interesting function/selector with addresses
-scripts/
-  objc_dump_extract.sh        — offline ObjC metadata dump helpers (otool-based)
-  decrypt_rpl_pool.py         — working static decryptor for the rpl string pools
-```
+Address map for every function/selector: [`ida/address-map.md`](ida/address-map.md).
+
+## Decrypted string pools — [`decrypted/`](decrypted/)
+
+| File | Source | Formula |
+|---|---|---|
+| `main_binary_pool1.txt` | main binary, 23 527 B | `b[i]-i-((((i>>2)*0x20820821)>>33)&0xFC)-0x23` |
+| `push_extension_pool1.txt` | push ext, 8 182 B | `b[i]+19*(i//19)-i-0x52` |
+| `calldir_FilesBundle_content_s.txt` | FilesBundle (plaintext) | — |
+
+## Scripts — [`scripts/`](scripts/)
+
+- `decrypt_rpl_pool.py` — static decryptor for both rpl pool variants
+- `pack_toolkit.py` — pack header parser + framing prober
+- `objc_dump_extract.sh` — offline ObjC metadata dump for huge binaries
+
+## Artifacts — [`artifacts/`](artifacts/)
+
+Pack manifests (`.fvr`), decrypted 64-KB pack head (`T-DB` GRDB schema),
+runtime crypto/RASP logs (gzipped), decoded FraudMon event, endpoint summary.
 
 ## Methodology
 
-The binary has **1.4 M functions / 3.8 M strings**, so blind search is useless. What
-worked:
-
-1. **Targeted string regex** in IDA for classic jailbreak markers
-   (`cydia|substrate|electra|checkra1n|sileo|undecimus…`) — hits a dense string
-   cluster at `0x11493ac95–0x11493af85`.
-2. **Xrefs from the strings** → lands directly in
-   `-[FPDeviceProvider ifFullScreenEnabled]` (`0x1077b2130`) and
-   `+[YMM__YX_SSJailbreakCheck jailbroken]`.
-3. **Offline `otool -oV` dump** of all ObjC metadata (5.4 M lines) — grep for
-   `FP*`, `RST*`, protocol conformances. This finds the `RSTFraudMonSDKInterface`
-   bridge without stressing IDA.
-4. **Selector-stub xref chasing** for `ifFullScreenEnabled` → reveals the caller is
-   `ifAdvertiserIdEnabled`, i.e. the bitmask aggregator.
-
-## Findings index
-
-| Finding | Severity/Interest | File |
-|---|---|---|
-| 6-bit jailbreak/Frida bitmask behind misleading selectors | ★ core | [01](findings/01-jailbreak-bitmask.md) |
-| Frida detection (port probe + dyld scan) | ★ core | [02](findings/02-frida-detection.md) |
-| HMAC-signed telemetry pipeline, `BZCrypto`, `"TestKey"` fallback | ★ core | [03](findings/03-report-pipeline.md) |
-| Device fingerprint surface (OSID, RSA appkey, fonts, installed apps, screen capture) | ◐ | [00](findings/00-architecture.md) |
-| Obfuscation inventory | ◐ | [04](findings/04-obfuscation.md) |
-| Anti-findings (what is NOT the RASP) | context | [05](findings/05-not-rasp.md) |
-| rpl string pools + static decryptor | ★ | [07](findings/07-strings-pool.md) |
-| SberArchive crypto, hardcoded pack password | ★ | [09](findings/09-sberarchive-crypto.md) |
+1. Targeted string regex + xref chasing in IDA (no blind search on 1.4 M funcs)
+2. Offline `otool -oV` ObjC dump (5.4 M lines) for class/protocol triage
+3. Import-xref sweep (`sysctl`, `_dyld_*`, `task_*`, `dlopen`) to enumerate checks
+4. Runtime verification: fishhook dylib on a roothide device tracing
+   CommonCrypto + RASP primitives + network
 
 ## Legal / ethics
 
-Analysis performed on a locally obtained internal-beta build for research purposes.
-No complete bypass tooling, credentials, or backend endpoints are published.
+Analysis of a locally obtained internal-beta build for research purposes.
+No complete bypass tooling or working credentials are published.
