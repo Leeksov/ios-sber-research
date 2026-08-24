@@ -19,6 +19,11 @@ Mechanism (see findings/07-strings-pool.md):
 
 Usage:
   python3 decrypt_rpl_pool.py /path/to/FamilyBudget [--strings]
+  python3 decrypt_rpl_pool.py --push-ext /path/to/PushNotificationsContentExtension
+
+Two pool formulas known (constants are per-module):
+  main FamilyBudget:            b[i] = enc[i] - i - ((((i>>2)*0x20820821)>>33)&0xFC) - 0x23
+  PushNotificationsContentExt:  b[i] = enc[i] + 19*(i//19) - i - 0x52
 """
 
 import struct
@@ -27,6 +32,9 @@ import sys
 POOL_VM   = 0x11857BF78
 POOL_LEN  = 0x5BE7
 OFFS_VM   = 0x113BBC248
+
+PUSH_POOL_VM  = 0x101E9C050
+PUSH_POOL_LEN = 8182
 
 
 def section_map(lines):
@@ -63,7 +71,26 @@ def decrypt(enc: bytes) -> bytes:
     return bytes(out)
 
 
+def decrypt_push(enc: bytes) -> bytes:
+    out = bytearray(len(enc))
+    for i, b in enumerate(enc):
+        out[i] = (b + 19 * (i // 19) - i - 0x52) & 0xFF
+    return bytes(out)
+
+
 def main():
+    if '--push-ext' in sys.argv:
+        path = sys.argv[sys.argv.index('--push-ext') + 1]
+        import subprocess
+        lines = subprocess.run(['otool', '-l', path],
+                               capture_output=True, text=True).stdout.splitlines()
+        sects = section_map(lines)
+        with open(path, 'rb') as f:
+            fo = vm2file(sects, PUSH_POOL_VM)
+            f.seek(fo)
+            sys.stdout.buffer.write(decrypt_push(f.read(PUSH_POOL_LEN)))
+        return
+
     path = sys.argv[1]
     import subprocess
     lines = subprocess.run(['otool', '-l', path],

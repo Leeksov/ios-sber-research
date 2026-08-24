@@ -62,11 +62,12 @@ findings/
   06-transport.md             — fingerprint-as-header, runtime-decoded header name
   07-strings-pool.md          — "rpl" encrypted string pools + static decryptor
   08-bundle-and-extensions.md — provisioning, CallDirectory/Bi.Zone, resource packs
+  09-sberarchive-crypto.md    — AES-256-CBC + PBKDF2(10k), hardcoded pack password
 ida/
   address-map.md              — every interesting function/selector with addresses
 scripts/
   objc_dump_extract.sh        — offline ObjC metadata dump helpers (otool-based)
-  decrypt_rpl_pool.py         — working static decryptor for the rpl string pool
+  decrypt_rpl_pool.py         — working static decryptor for the rpl string pools
 ```
 
 ## Methodology
@@ -96,6 +97,8 @@ worked:
 | Device fingerprint surface (OSID, RSA appkey, fonts, installed apps, screen capture) | ◐ | [00](findings/00-architecture.md) |
 | Obfuscation inventory | ◐ | [04](findings/04-obfuscation.md) |
 | Anti-findings (what is NOT the RASP) | context | [05](findings/05-not-rasp.md) |
+| rpl string pools + static decryptor | ★ | [07](findings/07-strings-pool.md) |
+| SberArchive crypto, hardcoded pack password | ★ | [09](findings/09-sberarchive-crypto.md) |
 
 ## Legal / ethics
 
