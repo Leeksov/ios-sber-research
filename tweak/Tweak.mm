@@ -192,9 +192,23 @@ static CCCryptorStatus hook_CCCrypt(CCOperation op, CCAlgorithm alg, CCOptions o
                                     size_t *dataOutMoved) {
     CCCryptorStatus r = orig_CCCrypt(op, alg, options, key, keyLength, iv, dataIn,
                                      dataInLength, dataOut, dataOutAvailable, dataOutMoved);
-    Log(@"CCCrypt op=%d key=%@ iv=%@ in=%zu out=%zu head_out=%@",
-        op, Hex(key, keyLength, 32), Hex(iv, 16, 16), dataInLength,
-        dataOutMoved ? *dataOutMoved : 0, Hex(dataOut, dataOutMoved ? *dataOutMoved : 0, 32));
+    {
+        static int32_t cc_n = 0;
+        int n = __sync_add_and_fetch(&cc_n, 1);
+        size_t moved = dataOutMoved ? *dataOutMoved : 0;
+        NSString *base = [DumpDir() stringByAppendingPathComponent:
+            [NSString stringWithFormat:@"cc-%05d-op%d", n, op]];
+        if (dataIn && dataInLength) {
+            NSString *p = [base stringByAppendingString:@"-in.bin"];
+            [[NSData dataWithBytes:dataIn length:dataInLength] writeToFile:p atomically:YES];
+        }
+        if (dataOut && moved) {
+            NSString *p2 = [base stringByAppendingString:@"-out.bin"];
+            [[NSData dataWithBytes:dataOut length:moved] writeToFile:p2 atomically:YES];
+        }
+        Log(@"CCCrypt#%d op=%d key=%@ iv=%@ in=%zu out=%zu → %@",
+            n, op, Hex(key, keyLength, 32), Hex(iv, 16, 16), dataInLength, moved, base.lastPathComponent);
+    }
     return r;
 }
 
@@ -208,6 +222,7 @@ static kern_return_t hook_task_swap_exception_ports(mach_port_t, exception_mask_
 static FILE *hook_fopen(const char *, const char *);
 static void hook_exit(int) __attribute__((noreturn));
 static void hook_abort(void);
+static void SwizzleNetwork(void);
 
 static int (*orig_sysctl)(int *, u_int, void *, size_t *, void *, size_t);
 static void *(*orig_dlopen)(const char *, int);
@@ -243,6 +258,7 @@ static void init(void) {
         {"CCCrypt",           (void *)hook_CCCrypt,           (void **)&orig_CCCrypt},
     };
     int failed = rebind_symbols(r, sizeof(r) / sizeof(r[0]));
+    SwizzleNetwork();
     Log(@"loaded into %@ (pid %d), rebind failed=%d, dumping to %@",
         [[NSBundle mainBundle] bundleIdentifier], getpid(), failed, DumpDir());
 }
@@ -315,4 +331,41 @@ static void hook_abort(void) {
     Log(@"backtrace: %@", [NSThread callStackSymbols]);
     orig_abort();
     __builtin_unreachable();
+}
+
+
+// ---------------------------------------------------------------------------
+// network capture: outgoing analytics bodies
+#include <objc/runtime.h>
+static id (*orig_dataTask_req)(id, SEL, NSURLRequest *, id);
+static id hook_dataTask_req(id self, SEL _cmd, NSURLRequest *req, id handler) {
+    @try {
+        NSURL *u = req.URL;
+        if (![u.scheme isEqual:@"file"]) {
+            static int32_t net_n = 0;
+            int n = __sync_add_and_fetch(&net_n, 1);
+            NSData *body = req.HTTPBody;
+            NSString *base = [DumpDir() stringByAppendingPathComponent:
+                [NSString stringWithFormat:@"net-%05d", n]];
+            NSMutableString *hdr = [NSMutableString stringWithFormat:@"%@ %@\n", req.HTTPMethod, u.absoluteString];
+            [req.allHTTPHeaderFields enumerateKeysAndObjectsUsingBlock:^(id k, id v, BOOL *s) {
+                [hdr appendFormat:@"%@: %@\n", k, v]; }];
+            [hdr writeToFile:[base stringByAppendingString:@"-headers.txt"]
+                atomically:YES encoding:NSUTF8StringEncoding error:nil];
+            if (body.length)
+                [body writeToFile:[base stringByAppendingString:@"-body.bin"] atomically:YES];
+            Log(@"NET#%d %@ %@ body=%luB", n, req.HTTPMethod, u.absoluteString,
+                (unsigned long)body.length);
+        }
+    } @catch (id e) {}
+    return orig_dataTask_req(self, _cmd, req, handler);
+}
+
+static void SwizzleNetwork(void) {
+    Class c = objc_getClass("NSURLSession");
+    SEL sel = sel_registerName("dataTaskWithRequest:completionHandler:");
+    Method m = class_getInstanceMethod(c, sel);
+    if (!m) return;
+    orig_dataTask_req = (id (*)(id, SEL, NSURLRequest *, id))(void *)method_getImplementation(m);
+    method_setImplementation(m, (IMP)hook_dataTask_req);
 }
