@@ -22,6 +22,89 @@ sdkCollectedDataByTypeWithDataType: N        WordsimprovingBellies  0x10d3d7fc4
   `0x1077a5bb8`, cases 0–106, default for 6–8) mapping each metric ID to a resolver
   call — this is the complete fingerprint surface enumeration.
 
+## The full metric table (108 keys, dumped from `off_11658D7D8`)
+
+`-[FPJSONReportSerializer insertMetric:value:]` (`0x1077b3ddc`) indexes the global
+key table `off_11658D7D8[metricID]` — CFString pointers, dumped statically:
+
+| ID | JSON key | Source (resolver) |
+|---|---|---|
+| 0 | DeviceName | deviceProvider |
+| 1 | HardwareID | `getHardwareId` |
+| 2 | DeviceModel | `getDeviceModel` |
+| 3 | TimeZoneDSTOffset | `getTimeZoneDSTOffset` |
+| 4 | MNC / 5 MCC | cellularInfoProvider |
+| 6–8 | *(reserved/unused)* | — |
+| 9 / 10 | LocalIPv4 / LocalIPv6 | networkInfoProvider |
+| 11 | DeviceSystemVersion | `getOSVersion` |
+| 12 | **Emulator** | `isMainFontUsed` — **stub, always 0 on iOS** |
+| 13 | MultitaskingSupported | `isMultitaskingSupported` |
+| 14 | TIMESTAMP | `getTimestamp` |
+| 15 / 16 | DeviceSystemName / ScreenSize | deviceProvider |
+| 17 | Languages | `getLanguages` |
+| 18 | **Compromised** | `ifAdvertiserIdEnabled` — **the 6-bit security bitmask (01)** |
+| 19 | OS_ID | `getOSID` (keychain UUID) |
+| 20 / 21 | AppKey / AdvertiserId | `getAppKey` / `getAdvId` |
+| 22–25 | AgentBrand, AgentSignalStrengthCellular, AgentBootTime, AgentAppInfo | device/cellular |
+| 26 | DnsIP | `getDNSAddressesString` |
+| 27 / 28 | OSFontsHash / OSFontsNumber | `getAllAvaliableFontsAndItsHash` / `getFontsNumber` (VM signal) |
+| 29–32 | ScreenColorDepth, TimeZone, AgentConnectionType, AgentSignalTypeCellular | |
+| 33 / 34 | RdpConnection / RdpConnectionDuration | `rdpDetection` (`UIScreen.isCaptured`) + duration |
+| 35 | LocationHash | |
+| 36 | RSA_ApplicationKey | `getRSAApplicationKey` |
+| 37–44 | GeoLocationInfo, Latitude, Longitude, Altitude, HorizontalAccuracy, AltitudeAccuracy, Timestamp, Status | geolocationProvider |
+| 45 | SDK_VERSION | |
+| 46–50 | PhoneCallState, Direction, Duration, Type, ActDur | callStateProvider (vishing correlation) |
+| 51 | AccessibilityServices | |
+| 52 | VoiceOver | `isVoiceOverOn` |
+| 53 | AuthenticationInfo | |
+| 54 | IsDeviceUnlocked | authInfoProvider |
+| 55 | BioAuthFirstMethod | |
+| 56 / 57 | HoursSinceAuthDbUpdateDetected / IsAuthDataKeychainStored | auth tamper signals |
+| 58 / 59 | ShareScreen / ShareScreenInfo | shareScreenInfoProvider |
+| 60 / 61 | DevicePortId / DeviceName | shareScreenInfoProvider |
+| 62 | VpnConnection | `isVpnOn` |
+| 63 | OtherAudioPlaying | |
+| 64 | ScreenshotCounter | screenshot provider (CJK class) |
+| 65–90 | **HoursSince\<App\>Install** ×26 | `FPInstalledAppsProvider.getAppHourseInstallTime:` |
+| 91 / 92 | AppProcStartTime / AppDurationStartTime | |
+| 93 | **Debugger** | `screenInfo` = **sysctl P_TRACED bitmask (02)** |
+| 94 | FontInfo | |
+| 95–101 | ButtonFontSize, FontFamilyNames, FontNamesForFamilyName, LabelFontSize, SmallSystemFontSize, SystemFont, SystemFontSize | fontInfoProvider |
+| 102–105 | LocaleInfo, AvailableLocaleIdentifiers, PreferredLanguages, SystemLocale | localeInfoProvider |
+| 106 | UserInterfaceIdiom | |
+| 107 | Empty | sentinel |
+
+### The 26 install-detection apps (metrics 65–90)
+
+`FPFindApp.isAppInstalled:` (`0x1077b0650`) probes space-separated URL-scheme
+lists (table `off_11658DCA0`) via `UIApplication canOpenURL:` — results cached
+with first-detection date ("HoursSince…Install"):
+
+| Metric | App | Schemes probed |
+|---|---|---|
+| 65–68 | AirDroid / AirCast / AirMirror / AnyDesk | `sandstudio-airdroid://` … `anydesk://` |
+| 69 | ApowerMirror | `com.apowermirror://` (+ WeChat/QQ/Twitter SDK ids) |
+| 70 | Discord | `discord://` |
+| 71 | ISLLight | `isllight:// issc4635://` |
+| 72 | LogMeIn | `logmein://` |
+| 73 | AirDroid Remote Support | `sandstudio-support://` |
+| 74 | Zoom | `zoomus:// zoomphonecall://` (+ WeChat ids) |
+| 75 / 76 | SBPay / SbpPayS | `bank999999999999:// sbpay:// wallet-nav://` |
+| 77 | Skype | `skype://` |
+| 78 | RealVNC | `vnc://` |
+| 79 | Supremo | `supremo-remote-desktop://` |
+| 80 | Zoho Assist | `zohoassist://` |
+| 81 | BeyondTrust | `bgcust://` |
+| 82 | Госуслуги | `dlp://` |
+| 83 | AWS Wickr | `wickrpro://` |
+| 84 | Dust | (fb/google client ids) |
+| 85–90 | Element, Session, SimpleX, TrusteePlus, Twinme, Wire | `element:// sgnl:// sessionmessenger:// simplex:// trusteeplus:// twinme:// wire://` |
+
+Rationale: remote-support tools (AnyDesk/Zoom/Supremo/Zoho/BeyondTrust…) are the
+standard "vishing helper" stack; the E2E messengers cover fraudster contact
+channels.
+
 ## Signing
 
 `-[FPReportProvider signData:]` (`0x1077a7610`):

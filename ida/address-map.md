@@ -66,3 +66,30 @@ Base `0x100000000`. All addresses are file/vm in the analyzed `i64`.
 - 1 417 322 functions, 3 833 477 strings, 63 segments; `__text` ≈ 296 MB.
 - No `Frameworks/` directory — all SDKs statically linked.
 - ObjC metadata dump: `otool -oV FamilyBudget` → 5.4 M lines (see `scripts/`).
+
+## Round 2 additions (full pass)
+
+| Address | Symbol | Note |
+|---|---|---|
+| `0x1077a4768` | `-[FPMetricResolver resolveMetric:]` | metric-ID → provider dispatch |
+| `0x11658D7D8` | `off_11658D7D8` | **metric key table** (108 CFStrings) |
+| `0x11658DCA0` | `off_11658DCA0` | URL-scheme table for 26 install-detection apps |
+| `0x1077b0650` | `-[FPFindApp isAppInstalled:]` | `canOpenURL:` probing |
+| `0x1077aaf68` | `-[FPInstalledAppsProvider getAppHourseInstallTime:]` | install-date caching |
+| `0x1077b2f44` | `-[FPScreenInfoProvider isScreenLaunched]` | **sysctl P_TRACED anti-debug** (metric 93 `Debugger`) |
+| `0x1077b2f04` | `-[FPScreenInfoProvider screenInfo]` | debugger bitmask (bit1 = P_TRACED) |
+| `0x1077b186c` | `-[FPDeviceProvider isMainFontUsed]` | metric 12 `Emulator` — iOS stub, always 0 |
+| `0x1126c53b0` | `+[ThemalsoFgffhow mobileSDKCollectedInfo]` | full report (type 3) |
+| `0x10f1dc660` | `sub_10F1DC660` | URLRequest + addValue(forHTTPHeaderField:) |
+| `0x10f20fa3c` | `sub_10F20FA3C` | lazy rpl-string accessor for header name |
+| `0x10000400c` | `+[Loops29Setbacksits load]` | **rpl pool #1 decryptor** (23527 B) |
+| `0x100004434` | `start` | pulls UIApplicationMain class names from pool |
+| `0x11857BF78` | `unk_11857BF78` | encrypted pool #1 (__data, file-backed) |
+| `0x113BBC248` | `unk_113BBC248` | pool #1 offsets table (u32 pairs) |
+| `0x118589510` | rpl state #2 | pool from mmap'd bundle resource (`sub_1126048A8`) |
+| `0x114c28729` | `"rpl: Strings not inited"` | rpl marker string |
+
+Extension (`PlugIns/CallDirectoryExtension.appex/CallDirectoryExtension`,
+base `0x100000000`): `ConstantBZHeader` @ `0x101d561f8` → headers
+`App-Version, Os-Version, Device-Version, App-Id`; `BZCallerID_blockVerdicts`;
+`PNTExtensionsResourcesPreparer createWith:packPassword:`.

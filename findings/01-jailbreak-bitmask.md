@@ -80,6 +80,35 @@ String cluster: `0x11493ac95–0x11493af85` (+ `/Applications/Cydia.app` at
 /Applications/Snoop-itConfig.app
 ```
 
+## Rootless jailbreaks are NOT covered
+
+Verified by raw `grep` over the binary **and** regex over all IDA strings
+(0 occurrences each):
+
+```
+/var/jb          roothide        jbroot          Procursus
+ellekit          libhooker       palera1n        /var/containers
+```
+
+The only rootless-adjacent paths in the probes are `/jb/jailbreakd.plist`,
+`/jb/libjailbreak.dylib`, `/usr/lib/TweakInject`, `/var/checkra1n.dmg` —
+all of which are **rootful** locations that do not exist on rootless
+(Dopamine/palera1n-bootstrap) installs, where the jailbreak root is
+`/var/jb/…`. Consequences on a rootless device:
+
+- bit 2 (path probe) never fires, bit 3 (`/Applications/*.app`) never fires
+  (rootless cannot write `/Applications`),
+- bit 0/1 (scheme/sandbox) may still fire if the user installed Cydia/Sileo
+  apps, but stock rootless + ellekit leaves bits 0–3 clean,
+- bits 4–5 (Frida port probe, dyld image scan) are location-independent and
+  still work on rootless — renaming the frida gadget dylib defeats bit 5,
+  and bit 4 only probes the default port 27042.
+
+Caveat: the decrypted string pool (07) revealed a **dylib allow-list check**
+("Dylib Checks Failed Lib", `.dylibs`) in the startup "Checks" — that layer may
+cover injected dylibs on rootless; its implementation was not fully traced
+(Swift-side, runtime-only strings).
+
 ## Assessment
 
 - Coverage is a **union of every jailbreak era** (2008 `blackra1n`/Icy → checkra1n →

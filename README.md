@@ -22,38 +22,51 @@ implementing the `RSTFraudMonSDKInterface` protocol (SberTech "FraudMon"). Key f
 1. **Jailbreak detection is a 6-bit bitmask** hidden behind a chain of misleadingly
    named selectors (`ifAdvertiserIdEnabled` → see
    [findings/01-jailbreak-bitmask.md](findings/01-jailbreak-bitmask.md)).
+   **Rootless jailbreaks (Dopamine/palera1n, `/var/jb`) are NOT detected** — zero
+   occurrences of rootless markers anywhere in the binary.
 2. **Frida is detected twice**: a TCP `connect()` to `127.0.0.1:27042` (frida-server
    default port) and a `_dyld_image_count()`/`_dyld_get_image_name()` scan for the
-   substring `"frida"` in loaded images.
-3. The security checks are **telemetry-only**: results are packed into a numeric
-   metric, JSON-serialized (107-case metric dispatch), **HMAC-signed** with a key from
-   SDK configuration (fallback constant `"TestKey"`) via `BZCrypto` (Bi.Zone crypto
-   wrapper) and shipped to the fraud-monitoring backend. No local kill-switch /
-   app-exit was observed in the inspected path — enforcement is server-side risk
-   scoring.
-4. Massive **name obfuscation**: security-relevant selectors carry deliberately
-   innocent names (`ifFullScreenEnabled` = jailbreak check, `isCalendarEnabled` =
-   sandbox-escape write test, `isFormatterInitialized:` = port probe); bridge classes
-   use CJK identifiers (`吾马艾杰艾娜诶比西吉屁JO比西吉屁`) and word-salad Swift
-   names (`WordsimprovingBellies`, `AdiiyourAspirations8`, …).
-5. The SDK core is compiled from **Rust** (IDA `__rust` calling convention on every
-   `FP*` method).
+   substring `"frida"` in loaded images. Anti-debug = `sysctl(KERN_PROC_PID)`
+   `P_TRACED` check disguised as `FPScreenInfoProvider` (metric `Debugger`).
+3. The security checks are **telemetry-only**: results are packed into numeric
+   metrics (full 108-key table recovered — including 26 remote-control/messenger
+   app-install detectors and an `Emulator` stub), JSON-serialized, **HMAC-signed**
+   with a key from SDK configuration (fallback constant `"TestKey"`) via `BZCrypto`
+   (Bi.Zone) and attached **as an HTTP header to the app's own requests** (header
+   name runtime-decoded). No local kill-switch was observed — enforcement is
+   server-side.
+4. **Encrypted "rpl" string pools** decrypted before `main()` in an ObjC `+load` —
+   fully reversed + working static decryptor (`scripts/decrypt_rpl_pool.py`).
+   Decryption exposed a **second protection layer**: InjectionIII detection,
+   dylib allow-list checks ("Dylib Checks Failed Lib"), `appCompromised` verdicts,
+   and the **SberArchive** module pipeline (AES + PNG-LSB steganography via CDN).
+5. **Bundle** (`findings/08`): enterprise provisioning under
+   *AISROK KAZAKHSTAN, TOO* (`ProvisionsAllDevices`, expires 2027); the
+   CallDirectory extension carries a second, unstripped **Bi.Zone** SDK that
+   downloads fraud-call block verdicts.
+6. Massive **name obfuscation**: security selectors carry deliberately innocent
+   names; bridge classes use CJK identifiers (`吾马艾杰艾娜诶比西吉屁JO比西吉屁`)
+   and word-salad Swift names (`WordsimprovingBellies`, …). FP core is
+   **Rust** (`__rust` calling convention).
 
 ## Repository layout
 
 ```
 findings/
   00-architecture.md          — FP* SDK component map & data flow
-  01-jailbreak-bitmask.md     — the 6-bit detection bitmask, full path lists
-  02-frida-detection.md       — port 27042 probe + dyld image scan
-  03-report-pipeline.md       — report types 0–3, 107-metric switch, HMAC signing
+  01-jailbreak-bitmask.md     — the 6-bit detection bitmask, full path lists, rootless gap
+  02-frida-detection.md       — sysctl P_TRACED anti-debug + port 27042 + dyld scan
+  03-report-pipeline.md       — report types 0–3, full 108-metric table, HMAC signing
   04-obfuscation.md           — naming tricks, CJK classes, Rust core
   05-not-rasp.md              — things that look like protection but aren't
-                                (bizoneCyberSecurity, YMM jailbreak check, …)
+  06-transport.md             — fingerprint-as-header, runtime-decoded header name
+  07-strings-pool.md          — "rpl" encrypted string pools + static decryptor
+  08-bundle-and-extensions.md — provisioning, CallDirectory/Bi.Zone, resource packs
 ida/
   address-map.md              — every interesting function/selector with addresses
 scripts/
   objc_dump_extract.sh        — offline ObjC metadata dump helpers (otool-based)
+  decrypt_rpl_pool.py         — working static decryptor for the rpl string pool
 ```
 
 ## Methodology

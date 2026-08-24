@@ -1,6 +1,28 @@
-# 02 — Frida detection (two vectors)
+# 02 — Anti-debug & Frida detection
 
-Both vectors live in `FPDeviceProvider` and feed bits 4 and 5 of the security
+**Anti-debug lives in a third place** — `FPScreenInfoProvider` ("debugInfoProvider"
+in the resolver wiring), whose name suggests screen info but is actually the
+debugger detector feeding metric **93 `Debugger`**:
+
+```c
+// -[FPScreenInfoProvider isScreenLaunched]  @ 0x1077b2f44   ("screen launched" = DEBUGGER)
+int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, [NSProcessInfo processIdentifier]};
+struct kinfo_proc kp; size_t len = sizeof(kp);   // 648 bytes
+sysctl(mib, 4, &kp, &len, NULL, 0);
+return kp.kp_proc.p_flag & P_TRACED;             // decompiled as v6[33] & 8
+
+// -[FPScreenInfoProvider screenInfo]  @ 0x1077b2f04 — packs the bitmask:
+bit0 = isScreenLaunchable  (stub, always false on iOS — Android variant)
+bit1 = isScreenLaunched    (P_TRACED set)
+```
+
+`sysctl(KERN_PROC_PID)` + `P_TRACED` — the classic check, hidden behind the most
+innocent-sounding name in the SDK ("ScreenInfoProvider"). Cached in
+`byte_118A4A258` after first detection.
+
+## Frida vectors
+
+Both live in `FPDeviceProvider` and feed bits 4 and 5 of the security
 bitmask (see 01).
 
 ## Vector A — localhost port probe: `isFormatterInitialized:` (`0x1077b24ec`)
@@ -41,10 +63,11 @@ return false;
 
 ## Notes
 
-- There is **no** anti-ptrace / `PT_DENY_ATTACH`, no `sysctl` `P_TRACED` check, no
-  `csops`/code-directory hash validation, and no `task_get_special_port` inspection
-  in the FP SDK path — the local anti-debug surface here is just these two Frida
-  probes. (`sysctl`/`task_swap_exception_ports` strings that exist in the binary
-  belong to Firebase Crashlytics `FIRCLSProcess*` machinery, not to the RASP.)
-- GDB/LLDB attach is *not* detected by the FP SDK itself; presumably the backend
-  correlates other fingerprint anomalies instead.
+- Anti-debug surface = `sysctl P_TRACED` (metric 93) + the two Frida probes below.
+  No `PT_DENY_ATTACH`, no `csops`/code-directory validation, no
+  `task_get_special_port` inspection found in the FP SDK path. (`sysctl` strings
+  attributed to Crashlytics belong to `FIRCLSProcess*`; the FP check uses inline
+  `sysctl()` with no diagnostic strings.)
+- Emulator detection (metric 12 `Emulator` → `isMainFontUsed`, `0x1077b186c`) is a
+  **stub on iOS**: `return [NSNumber numberWithInt:0]` — active only in the Android
+  build of the same SDK.
