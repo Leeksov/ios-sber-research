@@ -46,15 +46,34 @@ String(bytesNoCopy: pool + s, length: e - s, encoding: .utf8)
 The state flag has three values: `1` = pool decrypted, `2` = plain C-string
 mode, otherwise `"rpl: Strings not inited"` (`0x114c28729`).
 
-### Pool #2 — mmap'd resource (`sub_1126048A8` @ `0x1126048A8`)
+### Pool #2 — mmap'd bundle resource (`sub_1126048A8` @ `0x1126048A8`, selector `initializeTextBundles`)
 
-A second pool (`rpl_state @ 0x118589510`) is initialized from a **bundle
-resource**: the function resolves a path via `+[NSBundle
-pathForResource:ofType:inDirectory:]` (resource name itself taken from pool #1
-— candidates: `FilesBundle.bundle`, `Resources.bundle`), `fstat`s it, `mmap`s
-it, and installs it as the pool. The fingerprint HTTP-header name (see 06)
-comes from this pool. Pool #1 strings also reveal module payloads can arrive
-from the CDN (`https://gf3iobp0oy.a.trbcdn.net/finobligations/`).
+A second pool (`rpl_state @ 0x118589510`) is installed from **two plain files in
+a bundle subdirectory**, resolved exactly as (names recovered from pool #1's
+offsets table entries `0x78/0x80/0x88`):
+
+```objc
+NSString *offs = [mainBundle pathForResource:@"addresses" ofType:nil
+                                 inDirectory:@"FilesBundle.bundle"];
+NSString *pool = [mainBundle pathForResource:@"content_s"  ofType:nil
+                                 inDirectory:@"FilesBundle.bundle"];
+// then plain open() + fstat() + mmap() on each UTF8String
+// rpl_state = {inited=1, offsets=mmap(addresses), pool=mmap(content_s)}
+```
+
+So: **not a hash-named cache file** — a regular bundle resource pair, `mmap`'ed
+read-only. If either path resolves to nil, an `NSAssertionHandler` failure is
+recorded (`initializeTextBundles`) and the open() fails → state stays
+uninitialized and accessors fall back to plain-C-string mode.
+
+Open question: in the shipped .app, `FilesBundle.bundle/` exists **only inside
+`PlugIns/CallDirectoryExtension.appex/`** — the main bundle has none. Since
+pool #1 strings include «Замена main бандла…» (main-bundle replacement) and the
+whole AppX/SberArchive pipeline, the main-app copy of this initializer most
+likely runs against a FilesBundle delivered/extracted by that pipeline at first
+launch (or the code path only executes in extension processes, where the
+resource is present). The fingerprint HTTP-header name (see 06) comes from this
+pool either way.
 
 ## What pool #1 decryption reveals (146 printable strings)
 

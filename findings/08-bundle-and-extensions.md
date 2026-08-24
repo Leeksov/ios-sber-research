@@ -40,10 +40,12 @@ Confirms the build is a signed internal distribution, not App Store.
 
 ## `FilesBundle.bundle` (`{addresses, content_s}`)
 
-The pool-resource candidate from 07 turns out to be **localization data**:
-`addresses` = u32 offset pairs, `content_s` = plaintext UTF-8 Russian strings.
-Benign — but it demonstrates the `pathForResource:`-resolved resource format the
-rpl framework consumes.
+This **is** rpl pool #2 (see 07): `initializeTextBundles` mmaps
+`addresses` (u32 offset pairs) + `content_s` (string pool) into
+`rpl_state @ 0x118589510`. In the extension's copy the content is plaintext
+UTF-8 Russian localization; the pool format is the same framework used for the
+main app's runtime-decoded literals (the main app's FilesBundle is not shipped
+in the .app — presumably delivered by the AppX/SberArchive pipeline).
 
 ## `Assets.car` (97 MB)
 
