@@ -66,14 +66,21 @@ read-only. If either path resolves to nil, an `NSAssertionHandler` failure is
 recorded (`initializeTextBundles`) and the open() fails → state stays
 uninitialized and accessors fall back to plain-C-string mode.
 
-Open question: in the shipped .app, `FilesBundle.bundle/` exists **only inside
-`PlugIns/CallDirectoryExtension.appex/`** — the main bundle has none. Since
-pool #1 strings include «Замена main бандла…» (main-bundle replacement) and the
-whole AppX/SberArchive pipeline, the main-app copy of this initializer most
-likely runs against a FilesBundle delivered/extracted by that pipeline at first
-launch (or the code path only executes in extension processes, where the
-resource is present). The fingerprint HTTP-header name (see 06) comes from this
-pool either way.
+Open question resolved: in the shipped .app, `FilesBundle.bundle/` exists
+**only inside `PlugIns/CallDirectoryExtension.appex/`** — the main bundle and
+the push extension have none *on disk*. The mechanism (confirmed across
+binaries): the module's `prepare()` first unpacks the **SberArchive pack**
+(push ext: `products_responsive_release.fvr` + `turnout_urinogenous_plastin`,
+password from 09) which **writes the FilesBundle into the bundle container**
+(`BundleReplacer.replaceBundleResources`), and only then does
+`initializeTextBundles` resolve-and-mmap it. The main binary receives its
+FilesBundle via the AppX/CDN pipeline the same way. If resolution fails the
+code hits `NSAssertionHandler` ("initializeTextBundles") and `exit(1)`.
+
+CallDirectory is the odd one out: it ships `FilesBundle.bundle` **plaintext**
+(no in-binary pool #1 decryptor found) — its content (4 9950 B, 979 entries)
+includes the `x-token` header name and push-payload attribute keys, dumped in
+[`decrypted/`](../decrypted/README.md).
 
 ## What pool #1 decryption reveals (146 printable strings)
 

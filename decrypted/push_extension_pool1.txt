@@ -1,0 +1,242 @@
+# PushNotificationsContentExtension — rpl pool #1 decrypted
+# pool @ vm 0x101E9C050, 8182 B, formula: b[i]+19*(i//19)-i-0x52
+# offsets table @ 0x101B5F018
+
+[   1] noDirectory
+[   2] Ошибка при обновлении ресурсов - 
+[   3] Скорее всего не работает АПИ получения свободного пространства на диске
+[   4] updateResources
+[   5] Не обработаны все кейсы UnarchiveDecision в методе prepare
+[   6] noFreeCapacity
+[   7] Ошибка при подготовке бандла - 
+[   8] prepareAndCreateForBundleAPI
+[   9] MigratedResources.bundle
+[  10] CCCryptorUpdate
+[  11] CCCryptorCreate success but no out
+[  12] buffer
+[  13] : 
+[  14] [🎆🔔 Resources] 
+[  15] FilesBundle.bundle
+[  16] content_s
+[  17] addresses
+[  18]  with ext 
+[  19] Info.plist
+[  20]  subdirectory 
+[  21] Ошибка свизлинга метода NSDataAsset.init(name:bundle:)
+[  22] .res
+[  23] Не удалось прочитать/распарсить существующий plist
+[  24] url for name 
+[  25] data asset with name 
+[  26] image named 
+[  27] Не удалось создать бандл
+[  28] com.it
+[  29] path for name 
+[  30] property resourceURL
+[  31] CFBundleDisplayName
+[  32] CFBundleIdentifier
+[  33] Ошибка свизлинга метода UIImage.init(named:in:with:)
+[  34] CFBundleVersion
+[  35]  compatible 
+[  36] .
+[  37] COMPRESSION_STATUS_ERROR after compression_stream_process
+[  38]  count 
+[  39]  by get 
+[  40] Error writing to 
+[  41] Error opening file 
+[  42] Error closing file: 
+[  43] Error fflush file: 
+[  44] , written 
+[  45]  file 
+[  46] . errno = 
+[  47]  ⚠️ SberArchive: 
+[  48]  🛠️ SberArchive: 
+[  49]  byte
+[  50]  bytes with alignment 
+[  51] MMapArena try to free not malloc buffer
+[  52] Alignment must be power of two
+[  53] PNGLSB: error vImageBuffer_InitWithCGImage. vImage.Error: 
+[  54] deploy
+[  55] responsive
+[  56] image
+[  57] services
+[  58] breadcrumb
+[  59] error
+[  60] success
+[  61] select
+[  62] dashboard
+[  63] tabs
+[  64] alert
+[  65] active
+[  66] utils
+[  67] Was found non utf-8 word
+[  68] media
+[  69] spinner
+[  70] config
+[  71] card
+[  72] accordion
+[  73] graph
+[  74] color
+[  75] home
+[  76] ERROR_StringSeededRandomWordGenerator
+[  77] changelog
+[  78] link
+[  79] user
+[  80] post
+[  81] checkout
+[  82] icon
+[  83] grid
+[  84] reset
+[  85] cd
+[  86] navigation
+[  87] typography
+[  88] animation
+[  89] layout
+[  90] env
+[  91] about
+[  92] index
+[  93] notification
+[  94] snackbar
+[  95] focus
+[  96] theme
+[  97] loading
+[  98] _PartsInfoNameGenerator
+[  99] login
+[ 100] category
+[ 101] popup
+[ 102] coverage
+[ 103] profile
+[ 104] sidebar
+[ 105] blog
+[ 106] main
+[ 107] date
+[ 108] table
+[ 109] dropdown
+[ 110] version
+[ 111] header
+[ 112] radio
+[ 113] DataObjectReader: seek out of data.count
+[ 114] Буфер заполнился больше чем capacity
+[ 115] Запрошено больше чем есть в буфере
+[ 116] Not allowed read negative count
+[ 117] There are no more data, but expected to be at least 
+[ 118] )
+[ 119] FileSource: was not opened
+[ 120] FileSource: already opened
+[ 121] MultipleSourceReader: was not closed
+[ 122] Error creating image source with url 
+[ 123] Error creating image from source with url 
+[ 124] Can't be more than 11 in usableInAssetsAsImage
+[ 125] tEXt
+[ 126] PNGMFileReader: file not opened
+[ 127] No enough data for reading 
+[ 128] Result
+[ 129] group
+[ 130] notificationService
+[ 131] No file or asset with name 
+[ 132] Директория 
+[ 133]  директория, нет информации об разрахивации
+[ 134]  будет УДАЛЕН
+[ 135]  size: 
+[ 136] 🧩 Spit archive part 
+[ 137]  изменился и будет разархивирован
+[ 138] Ошибка в коде makeDecision
+[ 139]  НЕ БЫЛО на прошлой разархивации, но сейчас она есть.
+[ 140] No parts info file at path with name 
+[ 141] 🧩 Spit archive parts info file: 
+[ 142]  будет перезаписан
+[ 143] Error chmod 
+[ 144] archiveHash
+[ 145] Invalid number of keys found, expected one.
+[ 146]  БЫЛА на прошлой разархивации
+[ 147]  path 
+[ 148] Error saving unarchive info to 
+[ 149] По пути 
+[ 150]  НЕ изменился и НЕ будет разархивирован
+[ 151] 📤 aesIV: 
+[ 152] `update` must be called after `open`. Current state=
+[ 153] Информации о предыдущей разархивации нет по пути 
+[ 154] hash
+[ 155] symlink
+[ 156] Информации о прошлой разархиве отличается от текущей - частичная разархивация
+[ 157] Error in UnarchiveContext code
+[ 158] archiveTimestamp
+[ 159] Error getting CGImage from UIImage for 
+[ 160]  и текущ
+[ 161] Error in password, must be utf8 encodable: 
+[ 162]  БЫЛ на прошлой разархивации
+[ 163]  БЫЛ при прошлой разархивации, но сейчас нет на ФС
+[ 164]  будет разархивирован
+[ 165] UnarchiveMode: 
+[ 166] Неактуальн
+[ 167] Файла 
+[ 168]  был директорией, но сейчас файл
+[ 169] Error getting compression alg: 
+[ 170] 📤 fileHash 
+[ 171] `finalize` must be called after `update` or `makeDicision`. Current state=
+[ 172] Error getting path string
+[ 173] 📤 archiveTimestamp: 
+[ 174] 📤 archiveHash: 
+[ 175] unarchiverDecoderRelativeToURL
+[ 176]  for PNGMode
+[ 177] Unexpected 
+[ 178] SBPushKit.PushMetricsKey
+
+# raw printable fragments:
++0x00000 will_set_later
++0x00033  - noDirectory
++0x0009d  - getFreeCapacity
++0x00171 .updateResources
++0x001ed  UnarchiveDecision 
++0x0020f  prepare
++0x0022a  MakeDecision:noFreeCapacity
++0x00252  main 
++0x002af  - makeDecisionprepareAndCreateForBundleAPI
++0x00323  MigratedResources.bundleNewStorageCCCryptorUpdateCCCryptorResetCCCryptorCreate success but no outCCCryptorCreatebufferSBUnArchiver: :[
++0x003b2  Resources] ExtensionsResourcesPreparerFilesBundle.bundleinit(coder:) has not been implementedcontent_sno data files: %@ %@addresses localization  with ext nullInfo.plistRes subdirectory property resourcePath
++0x004ae  NSDataAsset.init(name:bundle:)CFBundleName.resInfo.plist 
++0x0056c  plisturls with ext url for name  configuration data asset with name  inDirectory image named CFBundleShortVersionString
++0x00611 Info.plist 
++0x0065b  com.iterror_replacementpath for name 
++0x006ad  UIImage.init(named:)property resourceURLpaths of type CFBundleDisplayName type CFBundleIdentifierInfo.plist 
++0x00784  UIImage.init(named:in:with:)1.0.0CFBundleVersion
++0x007e1  UIImage.init(named:in:compatibleWith:) compatible 
++0x0083a : .Unable to initialize the compression stream: COMPRESSION_STATUS_ERROR after compression_stream_processUnexpected compression_stream_process status  count Try to read  by get Error ftello file Error writing to . Errno = Error opening file . errno Error closing file: Error seeking offset Error fflush file:  with mode , written Error while reading file  file  bytes to EOF. errno =  
++0x009c1  SberArchive:  
++0x009d6  SberArchive:  
++0x009e8  SberArchive:  
++0x009fe  SberArchive: ) doesnt contain available  byteCannot allocate  bytes with alignment MMapArena(totalSize: MMapArena try to free not malloc buffer. Falling back to mallocAlignment must be power of twoMMapArenaPNGLSB: error vImageBuffer_InitWithCGImage. vImage.Error: tooltipdeploysliderresponsivetransitionimageaccountservicesprogressbreadcrumbcharterrormapsuccesscontactselectstyledashboardreleasetabsfontalertciactivemodalutilsconstantsWas found non utf-8 wordtagmediatextareaspinnercheckboxconfigcarouselcardsearchaccordionbuildgraphbuttoncolorproductshomesnapshotERROR_StringSeededRandomWordGeneratortimechangelogError getting random element from Setlinktestusercalendarpostlogocheckoutappicontimelinegridspecresetfilecdpaginationnavigationhelperstypographyvalidationanimationshoplayoutinputenvhoveraboutformindexregisternotificationlistsnackbarmixinsfocussortthemesubmitloadingdisabled_PartsInfoNameGeneratormenuloginadmincategorytoastpopupdistcoveragevariablesprofiledragsidebarvendorblogfunctionsmainfilterdatefootertableavatardropdownclientversioncartheaderforgotradiotransformDataObjectReader: seek out of data.count bytes
++0x00e9a  capacityNot enough data for reading. Expected 
++0x00f11 Not allowed read negative count, read There are no more data, but expected to be at least 
++0x00f79  readLittle 
++0x00fb8  )FileSourceReader: was not closedFileSource: was not openedFileSourceReader(url: FileSource: already openedMultipleSource: source not openedMultipleSourceReader: was not closedPNGLSBSource: already openedError creating image source with url PNGLReader: file not openedError creating image from source with url PNGImageLSBSourceReader: was not closedCan't be more than 11 in usableInAssetsAsImageError: must not enter here: tEXtDescription
++0x01170 PNGMFileReader: file not openedWas passed not png: No enough data for reading  valueResultPUSH Prepare Extension ErrorgroupNSExtensionnotificationService
++0x01269  No file or asset with name %02X
++0x0129d  On one of previous stages was error:  
++0x01392 Symlink  size: 
++0x013b2  Spit archive part In dirMap must be only dir elements 
++0x0143f  makeDecision
++0x014b3 .List of elements must end if descriptionType == 0No parts info file at path with name Error reading archive key. readCount = 
++0x01535  Spit archive parts info file: childs 
++0x0157c  errno = Error chmod  png file: archiveHash.pngInvalid number of keys found, expected one.Not set unarchiverDecoderRelativeToURL in decoder 
++0x0163d No image asset with name  path 
++0x01670  Error saving unarchive info to 
++0x0172e relativePath
++0x0173e  aesIV: 
++0x017ea `update` must be called after `open`. Current state=
++0x01916 symlink
++0x019ea Error creating destination for unarchive Error in UnarchiveContext codecommonarchiveTimestamp
++0x01a4f  prevHash == fileHash 
++0x01a8a Error getting CGImage from UIImage for 
++0x01ab5  aesKeySalt:  
++0x01b0b Error in password, must be utf8 encodable:  data asset:  
++0x01b77 Error getting isDirectory flag while chmodRecursive for  
++0x01cca UnarchiveMode: Error getting CGImage from NSImage for 
++0x01d14  file: 
++0x01d25  Unexpected element type  
++0x01de1  Error getting compression alg: json
++0x01e09  fileHash  
++0x01e2d `finalize` must be called after `update` or `makeDicision`. Current state=
++0x01e7b  whole size: Error getting path string
++0x01ef6  archiveTimestamp: dir
++0x01f10  archiveHash:  image asset: unarchiverDecoderRelativeToURL 
++0x01f88  for PNGMode for ArchiveModeUnexpected  for UnarchiveSplitModeSBPushKit.PushMetricsKeyPushKit.MetricsToggleKey

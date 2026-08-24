@@ -1,0 +1,1002 @@
+# CallDirectoryExtension/FilesBundle.bundle/content_s — rpl pool #2 (shipped plaintext)
+# 49950 B, 979 offset entries from 'addresses'
+
+[   1] Публичный интерфейс может быть инициализирован только 1 раз
+[   2] x-token
+[   3] base64
+[   4] binary
+[   5] attributes.conversationTitle
+[   6] text
+[   7]  для ключа 
+[   8] Использован неподдерживаемый алгоритм подписания 
+[   9] errorCode
+[  10] data
+[  11] unknown
+[  12] -1
+[  13] attributes.OperationDescription
+[  14] attributes.AccountCurrency
+[  15] attributes.sharingId
+[  16] attributes.TranAmount
+[  17] attributes.AccountBalance
+[  18] attributes.AdditionalDescription
+[  19] attributes.AccountTranType
+[  20] attributes.Commission
+[  21] attributes.AccountNumber
+[  22] %02hhx
+[  23] Invalid push-platform response
+[  24] dialogSound4
+[  25] Dialog_Receive_Money
+[  26] pullToRefreshStart
+[  27] mp3
+[  28] Dialog_Melody_1
+[  29] Voice_Slushaju
+[  30] dialogSound3
+[  31] dialogReceiveMoney
+[  32] biometrySuccessful
+[  33] operationProcessing
+[  34] Pull_To_Refresh_1
+[  35] dialogReceivePostCard
+[  36] operationSuccess
+[  37] Dialog_Receive_Postcard
+[  38] Biometrics_Positive
+[  39] operationProcessingCallButton
+[  40] Dialog_Send_Money
+[  41] Dialog_Melody_2
+[  42] biometryNegative
+[  43] dialogSound2
+[  44] application/x-www-form-urlencoded
+[  45] User-Agent
+[  46] .
+[  47] %
+[  48] :
+[  49] MPSounds
+[  50] m4a
+[  51] bundle
+[  52] aiff
+[  53] Не удалось найти MPSounds.bundle
+[  54] operationDescription
+[  55] additionalDescription
+[  56] accountCurrency
+[  57] deposit
+[  58] date
+[  59] imageIdentifier
+[  60] accountNumber
+[  61] Комиссия: %@%@
+[  62] transactionType
+[  63] Операция
+[  64] . Операцию совершил клиент %@
+[  65] Not valid parameters
+[  66] application/json
+[  67] Error while converting from NSURLComponents
+[  68] Not valid hostname or path
+[  69] UnsafeMutablePointer.update(repeating:count:) with negative count
+[  70] HTTP code error: %@
+[  71] URLSession error: %@
+[  72] -
+[  73]  не представлено в словаре
+[  74] Указан невалидный Host: 
+[  75] MPError.NetworkReachability.WrongHost
+[  76] R
+[  77] ?
+[  78] i
+[  79] Проверить правильность передаваемого адреса,
+если адрес динамический, то проверить его валидность проинициализировав URL
+[  80] 
+
+[  81] 
+PushGate Request:
+[  82] 
+Headers:
+[  83] Body:
+[  84] Can't insert elements at an invalid index
+[  85] Index out of bounds
+[  86] Index range out of bounds
+[  87] Cannot remove first element of an empty Deque
+[  88] Cannot remove last element of an empty Deque
+[  89] >
+[  90] sendToTranAmount
+[  91] icArrows
+[  92] sendFromProductNumber
+[  93] sendFromTranAmount
+[  94] sendFromCurrency
+[  95] sendToBalanceCurrency
+[  96] internal transfer
+[  97] sendFromProductBalance
+[  98] sendFromProductName
+[  99] Ошибка скачивания данных для SberTLS: 
+[ 100] Ошибка при сохранении saveUpdateFail(): 
+[ 101] Selected for deletion: 
+[ 102] ) allowed(
+[ 103] diskUsageMultiplier is 0, so usageRatio will not affect thresholds
+[ 104] , Age Category: 
+[ 105] No files to delete, total size 
+[ 106] , Priority: 
+[ 107] uncomment code to see config description
+[ 108]  bytes
+[ 109] Deleted file: 
+[ 110]  files for deletion. 
+[ 111] bytes, Total disk space: 
+[ 112] Selecting files for deletion based on priority: 
+[ 113] tmp/.*
+[ 114] Stopped adding files to delete due to remaining size 
+[ 115] , Used disk space: 
+[ 116] We've reached the allowed size remaining(
+[ 117] Scanning directory: 
+[ 118] File: 
+[ 119] No files at category: 
+[ 120] Fallback to 1 for usageRatio
+[ 121] Caches/.*
+[ 122] Initialized count set to greater than specified capacity
+[ 123] copyValue
+[ 124] Unsupported UInt bitWidth
+[ 125] nextUpdate(). Ближайшее время – earlyRetry
+[ 126] )
+[ 127] regularUpdateRetry
+[ 128] , regularUpdateInterval: 
+[ 129] lastSuccessfulUpdate
+[ 130] earlyRetry(nowTime: 
+[ 131] earlyUpdateNow(nowTime: 
+[ 132] nextUpdate(). Ближайшее время – regularRetry
+[ 133] regularRetry(nowTime: 
+[ 134] tg
+[ 135] uz
+[ 136] sessionKey
+[ 137] startClientMessageId
+[ 138] messageId
+[ 139] messageIds
+[ 140] /service/getMessageWithEnrichmentById
+[ 141] /service/getMessageHistoryWithEnrichment
+[ 142] /service/getMessagesWithEnrichment
+[ 143] >._Storage
+[ 144] pattern should contain at least two components
+[ 145] include pattern not matched for a path 
+[ 146] Error while fetching attributes for dir 
+[ 147]  files
+[ 148] Caches
+[ 149] Error while fetching attributes for 
+[ 150] Application Support
+[ 151] Documents
+[ 152] Failed to fetch modification or creation date for a file 
+[ 153] Info was collected about 
+[ 154] Network interfaces not available
+[ 155] "
+[ 156] needYetAnotherRequest
+[ 157] messageList
+[ 158] POST
+[ 159] cardNumberLastDigits
+[ 160] Баланс
+[ 161] operationDescriptionNice
+[ 162] enrichmentMerchantName
+[ 163] balanceNice
+[ 164] transactionCommission
+[ 165] transaction
+[ 166]  (%@: %@ %@)
+[ 167]  / %@ %@
+[ 168] + %@
+[ 169] PushCoins.caf
+[ 170] %@: %@ %@
+[ 171] cardProductName
+[ 172] %@ 
+[ 173] transactionSuccess
+[ 174] Вам вернули долг. %@
+[ 175] compress
+[ 176] deflate
+[ 177] identity
+[ 178] Строка кодируется с String.Encoding.rawValue=
+[ 179]  данные: 
+[ 180] SealedBox пустой для AES.GCM
+[ 181] sentAt
+[ 182] clientMessageId
+[ 183] fullMessage
+[ 184] enrichedData
+[ 185] isMessageDeleted
+[ 186] Date string does not match format expected by formatter.
+[ 187] proxyEnabled
+[ 188] proxyHost
+[ 189] Key representation contains 
+[ 190] Keychain read failed: 
+[ 191] Unexpected deletion error: 
+[ 192] MPNetworking.HHTP.crlCache
+[ 193] ❗️
+[ 194] _DequeStorage<
+[ 195] , count: 
+[ 196] remote
+[ 197] version
+[ 198] timeZoneUTCOffset
+[ 199] userSecurityHash
+[ 200] apple
+[ 201] locale
+[ 202] pnsPushAddress
+[ 203] apns
+[ 204] deviceModel
+[ 205] osVersion
+[ 206] '
+[ 207] &#x26;
+[ 208] &#x27;
+[ 209] &#x3C;
+[ 210] element
+[ 211] зачисление
+[ 212] списание
+[ 213] списание платы за пакет услуг
+[ 214] отмена списания
+[ 215] [
+[ 216] отмена платы за выписку/запрос баланса
+[ 217] *
+[ 218] установка кредитного лимита
+[ 219] отмена оплаты комиссии
+[ 220] A7
+[ 221] отмена оплаты годового обслуживания карты
+[ 222] отмена поправки по счету
+[ 223] возврат покупки
+[ 224] #
+[ 225] оплата перевыпуска карты
+[ 226] Поступил запрос о возврате
+[ 227] отмена зачисления
+[ 228] зачисление банком
+[ 229] отмена выдачи наличных
+[ 230] D4
+[ 231] оплата платежа через СБП
+[ 232] D3
+[ 233] возврат покупки по СБП
+[ 234] A8
+[ 235] отмена перечисления
+[ 236] списание пенсии/соцвыплаты
+[ 237] 1
+[ 238] D2
+[ 239] списание платы за овердрафт
+[ 240] уведомление по счёту кредитной карты
+[ 241] отмена покупки с выдачей
+[ 242] E
+[ 243] Списание платы за подписку
+[ 244] RU
+[ 245] RF
+[ 246] R8
+[ 247] выдача наличных
+[ 248] R0
+[ 249] J
+[ 250] отмена установки расходного лимита
+[ 251] Y
+[ 252] зачисление по программе лояльности платежной системы
+[ 253] оплата ежемесячного обслуживания карты
+[ 254] A0
+[ 255] отмена возврата покупки
+[ 256] D7
+[ 257] отмена зачисления по программе лояльности платежной системы
+[ 258] M1
+[ 259] отмена оплаты индивидуального дизайна
+[ 260] ошибка системы
+[ 261] отмена операции
+[ 262] R2
+[ 263] AC
+[ 264] AE
+[ 265] установление расходного лимита
+[ 266] 8
+[ 267] @
+[ 268] B
+[ 269] отмена оплаты услуг
+[ 270] AA
+[ 271] A5
+[ 272] RG
+[ 273] 0
+[ 274] взыскание/арест по требованию судебных органов
+[ 275] 2
+[ 276] A1
+[ 277] отмена комиссии за выдачу наличных
+[ 278] оплата годового обслуживания карты
+[ 279] R7
+[ 280] R3
+[ 281] U
+[ 282] M
+[ 283] RP
+[ 284] оплата комиссии за выдачу наличных
+[ 285] RR
+[ 286] 6
+[ 287] 9
+[ 288] A9
+[ 289] отмена платы за перевыпуск карты
+[ 290] RC
+[ 291] G
+[ 292] поправка по счету
+[ 293] A3
+[ 294] покупка
+[ 295] RS
+[ 296] RE
+[ 297] K
+[ 298] RT
+[ 299] SP
+[ 300] перечисление
+[ 301] R1
+[ 302] Q2
+[ 303] AU
+[ 304] getData: found cache (
+[ 305] setData: failed to write 
+[ 306]  exceeds cache maxSize
+[ 307] setData: set data (
+[ 308] scheduleBackgroundDelete: failed to remove 
+[ 309] dat
+[ 310] getData: request cache data for 
+[ 311] performPrune: cache state with error: 
+[ 312]  
+[ 313] init: failed to create cache directory at 
+[ 314] scheduleBackgroundDelete: removed 
+[ 315] getData: entry expired for 
+[ 316] http://
+[ 317] /
+[ 318] MPNetworkingErrorDomain
+[ 319] </
+[ 320] XMLNode<
+	name: %@
+	"value: %@
+	children: %@ elements
+	attributes: %@ elements
+>
+[ 321] MPCachePolicyManager:
+[ 322] attributes.conversationType
+[ 323] parameters.notificationType
+[ 324] *.
+[ 325] У вас новое сообщение
+[ 326] <?xml
+[ 327] attributes.text
+[ 328] MPFoundation
+[ 329] Can't advance below startIndex
+[ 330] SOCKSProxy
+[ 331] MPNetworking.DefaultQueue
+[ 332] HTTPSEnable
+[ 333] SOCKSEnable
+[ 334] !$&'()*+,;=
+[ 335] :/?#[]@
+[ 336] ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+[ 337] attributes.SendToProductBalance
+[ 338] attributes.SendFromMetalCurrency
+[ 339] attributes.SendFromAgentName
+[ 340] attributes.SendToProductNumber
+[ 341] attributes.SendFromTranAmount
+[ 342] attributes.SendToMetalCurrency
+[ 343] attributes.SendFromBalanceCurrency
+[ 344] attributes.SendToTranAmount
+[ 345] attributes.SendToProductName
+[ 346] 0x
+[ 347] CRL. Early return. Reason – rootCertsToCheck is empty
+[ 348] [CRL] Status: 
+[ 349] containsRevokedBlocking()
+[ 350] alert
+[ 351] Настраивайте СберБанк Онлайн под себя
+[ 352] Создавайте удобные шаблоны платежей и включайте эксклюзивные звуки для уведомлений
+[ 353] tag
+[ 354] Запись файла, которого нет в MPFileManagerWriterProtocol.files и не в директории Name
+[ 355] Недостаточно места на диске
+[ 356] Error reading resource values: 
+[ 357] Запись файла, которого нет в MPFileManagerWriterProtocol.files
+[ 358] Да
+[ 359] Attempt to trigger emergency on Dead config
+[ 360] Play dead api failed with error: 
+[ 361] Emergency triggered successfully for version: 
+[ 362] Нет
+[ 363] Attempt to play dead on Dead config
+[ 364] sbertls
+[ 365] DataCache.FSCacheIndex.removeEntry: expected entry 
+[ 366]  to exist
+[ 367] ) with older lastAccess than current head; LRU invariant broken
+[ 368] attributes.CardNumber
+[ 369] attributes.LTranMsgType
+[ 370] attributes.ProductNameCard
+[ 371] ECMC
+[ 372] attributes.UserProfileAvatar
+[ 373] attributes.TranField39
+[ 374] MIR-
+[ 375] attributes.AmountInCardCurrency
+[ 376] attributes.CardBalance
+[ 377] attributes.SenderMaskedName
+[ 378] attributes.SenderPatrName
+[ 379] scm_enrichment.merchant.logoUrl
+[ 380] attributes.PartnerMerchantName
+[ 381] MAES
+[ 382] VISA
+[ 383] attributes.AdditionalComment
+[ 384] attributes.TranMerchantName
+[ 385] attributes.toneNice.Parametr1Nice
+[ 386] attributes.OperationType
+[ 387] МИР
+[ 388] [CRL] 
+[ 389] ⚠️ [WARN] [🛰 MPNetworking] 
+[ 390] [DataCache] 
+[ 391] ⚒️ [DEBUG] [🛰 MPNetworking] 
+[ 392] Комиссия: %@ %@
+[ 393] urlForDirInDomainStub
+[ 394] Сертификаты не найдены
+[ 395] der
+[ 396] serverMessageId
+[ 397] NotFoundId
+[ 398] Используйте init(writer:)
+[ 399] Couldn't cast headers as [String: String]
+[ 400] title_withoutMerchant
+[ 401] parameters
+[ 402] Вклад_Счёт
+[ 403] ok
+[ 404] Счёт_Счёт
+[ 405] Result
+[ 406] Logo
+[ 407] title_transactionType
+[ 408] TimeRS
+[ 409] Счёт_Металлический счёт
+[ 410] true
+[ 411] PushType
+[ 412] operationID_title_withoutMerchant
+[ 413] name
+[ 414] sharing
+[ 415] Карта_Карта
+[ 416] NotificationType_MsgTypeForStatistics
+[ 417] Push AccToAcc Notification Show
+[ 418] NO
+[ 419] operationID_title_withMerchant
+[ 420] Счёт_Карта
+[ 421] nce
+[ 422] Металлический счёт_Металлический счёт
+[ 423] Металлический счёт_Счёт
+[ 424] Push NCE Show
+[ 425] title_productType
+[ 426] Error
+[ 427] Металлический счёт_Карта
+[ 428] PUSH Short received
+[ 429] Вклад_Карта
+[ 430] moduleName
+[ 431] routingParams
+[ 432] showInNotification
+[ 433] LeftButton
+[ 434] universal
+[ 435] expireDate
+[ 436] attributes.
+[ 437] isExternal
+[ 438] inboxHeader
+[ 439] Ошибка при сохранении - %@
+[ 440] , encrypted: 
+[ 441] _M_
+[ 442] _Storage.Migrator.None_True.MARK
+[ 443] _Storage.Migrator.Some_False.MARK
+[ 444] _Storage.Migrator.None_False.MARK
+[ 445]  not migrated
+[ 446] MPParameterStore
+[ 447] прислал⁠(⁠-⁠а⁠) открытку
+[ 448] GMT+3
+[ 449] Перевод %@ %@ по запросу денег.
+[ 450] Ошибка
+[ 451] . Начало выполнения ServerTrustChallenge.
+[ 452] SberTLS 
+[ 453]  только одного ретрая, сюда не должен попасть challenge, который уже был на ретрае
+[ 454] Успешный
+[ 455] БЕЗ ХОСТОВ
+[ 456] 
+TrustedCertificates из SbolTLS (
+[ 457] .
+Его пины (
+[ 458] ServerTrust-
+[ 459] . ServerTrustChallenge прошла неуспешно на этапе проверки CRL.
+[ 460] . Ошибка при получении получении ключа
+[ 461] . Emergency или stale кофиг. Будет попытка обновления
+[ 462] С ХОСТАМИ
+[ 463] .
+Его цепочка (
+[ 464] . Host 
+[ 465]  DEAD MODE! SberTLS в текущем режиме блокирует все запросы.
+[ 466]  вернул не полную цепочку: 
+[ 467]  Для получения информации о действия с этим запросов смотри логи по id 
+[ 468] . ServerTrustChallenge будет проведет с конфигом 
+[ 469] 
+Информация об evalute: 
+[ 470] 
+Ошибка: 
+[ 471] . Неожиданный retryState.
+[ 472] . Соединение с сервером одобрено.
+[ 473] ретраем, так как идет обнволение конфига
+[ 474] CONNECT
+[ 475] TRACE
+[ 476] PUT
+[ 477] HEAD
+[ 478] merchantName
+[ 479] (%@ %@)
+[ 480] ic3DS
+[ 481] Send 2 Step MCR
+[ 482] Error TCP: 
+[ 483] TCP unreachable
+[ 484] e7ad521a6a62e4b797b152decb8c62ba751cd48d86c1fb9d6fa123fe6943b7f0
+[ 485] 📶⬆️ Cellular request:
+
+[ 486] 📶⬇️ Cellular response:
+
+[ 487] NO DECODE TYPE
+[ 488] Ошибка декодирования body ответа: 
+[ 489] NO BODY
+[ 490] cleanable_
+[ 491] resistent_
+[ 492] operationTitle
+[ 493] # (###) ###-##-##
+[ 494] loanId
+[ 495] attributes.id
+[ 496] attributes.conversationId
+[ 497] attributes.loan.id
+[ 498] Передан пустой request для логирования
+[ 499] URL: 
+[ 500]  ⏳ Выполняется запрос.
+[ 501] None
+[ 502] Error Code: 
+[ 503] TaskInfo: 
+[ 504] -----------------------
+
+[ 505]  ✅ Запрос выполнен
+[ 506] HTTP Body: None
+[ 507] Body: 
+[ 508] HTTP Headers: 
+[ 509] secure code
+[ 510] App group doesn't exist
+[ 511] : CRL data for 
+[ 512] : load CRL points count 
+[ 513]  with 
+[ 514] : CRL for cert from 
+[ 515] : Error decoding from cache 
+[ 516] : CRL for cert unavailable for download or not in valid cache
+[ 517] expired
+[ 518] sbertls.scheduler_time
+[ 519] ] 
+[ 520] sbertls.controller
+[ 521] CHF
+[ 522] PLD
+[ 523] SK
+[ 524] SGD
+[ 525] JPY
+[ 526] some
+[ 527] CAD
+[ 528] NOK
+[ 529] A$
+[ 530] DK
+[ 531] Золото
+[ 532] SEK
+[ 533] £
+[ 534] RUB
+[ 535] RUR
+[ 536] AUD
+[ 537] DKK
+[ 538] 1.0.0
+[ 539] MPParameterStore.bin
+[ 540] NotificationListBadge
+[ 541] messenger
+[ 542] className
+[ 543] attributes.PushInboxShow
+[ 544] PushInboxText
+[ 545] NotificationText
+[ 546] ExternalLink
+[ 547] DeeplinkIos
+[ 548] attributes.%@
+[ 549] . Error: 
+[ 550] , пытаемся получить 
+[ 551]  с диска
+[ 552] Достали 
+[ 553] sbertls_meta.json
+[ 554]  из кэша 
+[ 555] перезаписан
+[ 556]  пуст, получаем с диска
+[ 557] sbertls_schedulerTime
+[ 558] Сохраняем 
+[ 559] Ошибка при чтении файла 
+[ 560] записан
+[ 561] Кэш 
+[ 562] New DownloadTask
+[ 563] MerchantLogo3ds
+[ 564] MerchantName3ds
+[ 565] attributes.TranAmount3ds
+[ 566] %@ удалил⁠(⁠-⁠а⁠) группу
+[ 567] Socket Error 
+[ 568] AcceptableValue.load: try load codable with wrong loadType: 
+[ 569] AcceptableValue.load: try load string with wrong loadType: 
+[ 570] AcceptableValue: URL subpathLength negative: 
+[ 571] , buffer = 
+[ 572] AcceptableValue: Invalid codeValue: 
+[ 573] , buffer=
+[ 574]  subpathLength=
+[ 575] AcceptableValue: Invalid data length for date
+[ 576] AcceptableValue.load: try load url with wrong loadType: 
+[ 577] AcceptableValue.load: try load secureCodign with wrong loadType: 
+[ 578] ,
+[ 579] copy_
+[ 580] AnyFloat: error copying numeric value of type 
+[ 581]  bytes)
+[ 582] AnyFloat: requested type bitCount is not equal 
+[ 583]  Нажмите, чтобы узнать подробности
+[ 584] Вам вернули %@ %@, отправитель – %@
+[ 585] AnyInteger: not enough buffer for load (
+[ 586]  (expected 
+[ 587] AnyInteger: requested type bitWidth is more than 
+[ 588] AppIconBadge
+[ 589] CodableWrapper: expectedType (
+[ 590] CodableWrapper: decoding error
+[ 591] ) not equal exist 
+[ 592] Вам дали в долг %@ %@, отправитель – %@
+[ 593] SecureCodingWrapper: здесь типы должны всегда сходится, так как выше на это проверка: 
+[ 594] SecureCodingWrapper: expectedType (
+[ 595] %@ обновил⁠(⁠-⁠а⁠) фото группы
+[ 596]  UnderlyingError: 
+[ 597] InternalTransferPushCategoryIdentifier
+[ 598] RawPushContentKey
+[ 599] DepositPushCategoryIdentifier
+[ 600] %@ добавил⁠(⁠-⁠а⁠) вас в группу
+[ 601] SBPushKit.NotificationStyles
+[ 602] PNTPushCustomSoundsEnabled
+[ 603] PNTPositiveOperationSoundEnabled
+[ 604] SBPushKit.AllowInvalidSSLCertificates
+[ 605] SBPushKit.AvatarPathKey
+[ 606] SBPushKit.HistoryBadgeKey
+[ 607] PNTPushPlatformsKey
+[ 608] Перевод по запросу. %@
+[ 609] ENCRYPTED
+[ 610] _PSE
+[ 611] Pair: Created persistant model 
+[ 612] LRR
+[ 613] СберБанк
+[ 614] fullName
+[ 615] attributes.PhoneNumber
+[ 616] MPStorage_UserRelated
+[ 617] MPStorage_Common
+[ 618] MPStorage
+[ 619] Unexpected Error: 
+[ 620] MPError.SessionDelegateAdapter.Unexpected
+[ 621]  не вернул ошибку, либо ответ
+[ 622]  неизменяема
+[ 623] Некорректная конфигурация URLSessionDelegateAdapter. Может привести к утечке памяти
+[ 624] 	К ошибке может привести некорректная конфигурация URLSessionDelegateAdapter.
+	Проверьте соответствие заданных Permissions и инициализируемых параметров.
+[ 625] Это может привести к утечке памяти и некорректной работе
+[ 626] Задайте корректное соответствие Permissions и соотвтетствующих свойств при инициализации
+[ 627] hostId
+[ 628] https://pushservertest.mfms.ru/push-test
+[ 629] longMessageXMLString
+[ 630] https://pushmarketing.sberbank-tele.com
+[ 631] Push.caf
+[ 632] referer
+[ 633] Duplicate unique header 
+[ 634] ;
+[ 635] user-agent
+[ 636] host
+[ 637] proxy-authorization
+[ 638] max-forwards
+[ 639] if-modified-since
+[ 640]  -> 
+[ 641]  must be checked (
+[ 642] ).
+[ 643] Early return. Reason – serverTrust is nil
+[ 644]  issuer name: 
+[ 645] Early return. Reason – error converting certificate chain 
+[ 646] Error trying create certificate 
+[ 647] Early return. Caught an error while trying to convert certificate chain – 
+[ 648] 🏁 Verification success: 
+[ 649] Status: 
+[ 650] Early return. Chain (
+[ 651] Run `_check`
+[ 652]  inconsist state for prepare: 
+[ 653] PersistantModel: Error while optimize small repo: 
+[ 654]  for key 
+[ 655]  closed
+[ 656] Ошибка закрытия largeRepo: 
+[ 657] PersistantModel: optimize pass skipped — repos state is 
+[ 658]  migrating started
+[ 659] PersistantModel: Error while optimize large repo: 
+[ 660]  по ключу 
+[ 661]  успешно записано в 
+[ 662] PersistantModel 
+[ 663]  that exist after index
+[ 664]  migration failed for key 
+[ 665]  Error reading old value before write by key 
+[ 666] удаления значения из репозитория
+[ 667] . Ошибка: 
+[ 668] сохранения нового значения в репозиторий
+[ 669]  migration failed: 
+[ 670] . Work fully unavailable
+[ 671] PersistantModel: inconsist state on prepare finishing: 
+[ 672] image/jpg
+[ 673] image/gif
+[ 674] application/xml
+[ 675] text/plain
+[ 676] image/png
+[ 677] image/jpeg
+[ 678] application/vnd.openxmlformats-officedocument.wordprocessingml.document
+[ 679] . SN: 
+[ 680] MPNetworking.WebView.AuthChallengeHandler
+[ 681] Host 
+[ 682] ModelStateMachine: inconsist state on endRead: 
+[ 683]  on index; previous entry will be overwritten
+[ 684]  не будет записано персистентно из-за предыдущих ошибок репозитория
+[ 685] CallMark: was called twise: 
+[ 686] SetupState: duplicate key 
+[ 687] ReadAction
+[ 688] Первые два числа идентификатора не выполняют требование обеспечения однозначности enoceding-а
+[ 689] ASN1: Object Identifier должен состоять из двух или более чисел
+[ 690] SecKeyCreateWithData don't return data and error both
+[ 691] Internal Secutiry.framework error: 'SecKeyCopyExternalRepresentation' не вернул ошибку
+[ 692] Can't get SecKey attributes (SecKeyCopyAttributes return nil)
+[ 693] Не удалось определить тип ключа: 
+[ 694] https
+[ 695] ftp
+[ 696] HTTP.Scheme: Ошибка валидации "
+[ 697]  выставленные вручную значения будут перезаписаны
+[ 698] Host
+[ 699] 
+
+[ 700] HTTP/1.1
+[ 701] LRR: Error getting isRegularFileKey of url 
+[ 702] LRR: Error getting subpath count for url: 
+[ 703] LRR: Error on trashing, cant remove old 'trashed' file at 
+[ 704] LRR: Error decoding base64 from key from url: 
+[ 705] LRR: dir 
+[ 706]  is not LRR dir. Wrong prefix
+[ 707] LRR: Error getting enumerator for directory 
+[ 708] LRR: no versionedDirURL for get. State: 
+[ 709] ) не соотвествует версии хранилища 
+[ 710] LRR: Empty record file at 
+[ 711] LRR: Error while reading file 
+[ 712] LRR: no versionedDirURL for trash. State: 
+[ 713] LRR: directoryEnumerator error at 
+[ 714] LRR: Error finding versioned dir in 
+[ 715]  to 
+[ 716]  will be used
+[ 717]  bytes feof flag setted
+[ 718] Последняя версия хранилища (
+[ 719] LRR: fstat get size 
+[ 720] LRR: no versionedDirURL for set. State: 
+[ 721]  is not LRR dir. isDirectory = false
+[ 722] LRR: error while getting isDirectory value: 
+[ 723] MMapArena(totalSize: 
+[ 724] Now allowed allocate 
+[ 725] MMapArena: Error mmap. errno = 
+[ 726] ) doesnt contain available 
+[ 727] RecordRepositoryState: willClose on 
+[ 728] RecordRepositoryState: willTrash on 
+[ 729] ?/
+[ 730] URLEncodedFormEncoder cannot encode nil values.
+[ 731] Unreachable
+[ 732] : nil
+[ 733] URLEncodedFormEncoder requires keyed root object. Received 
+[ 734] Attempt to encode value through single value container when previously value already encoded.
+[ 735]  expected 
+[ 736] FileStream: file not opened
+[ 737]  ferror: 
+[ 738] Error ftello file 
+[ 739] Short read of file 
+[ 740]  without EOF or ferror
+[ 741] Error fsync url 
+[ 742] Error fflush url 
+[ 743] Error opening file 
+[ 744] . Errno 
+[ 745] MPError.HTTPURLResponse.Casting
+[ 746] HTTP token не может быть пустым
+[ 747] HTTP token должен быть в ASCII для лучшей совместимости
+[ 748] RangeSet: call move for not exist range start: 
+[ 749] RangeSet: нельзя сдвигать дальше чем следующая граница
+[ 750] , ranges: 
+[ 751] Wrong alg. In header 
+[ 752] Error base64url decoding of header
+[ 753] Error base64url decoding of signature
+[ 754] , but sign with: 
+[ 755] MPError.Unexpected
+[ 756] HTTP/
+[ 757] Hash2 
+[ 758] MCRR
+[ 759] pdp_ip0
+[ 760] HTTP Code: 
+[ 761] MPError.RequestInitialization
+[ 762]  is not SRR file. Wrong prefix
+[ 763] SRR: path 
+[ 764] SRR: error while getting isDirectory value: 
+[ 765] . Will truncate storage file at this point
+[ 766] . Current state: 
+[ 767]  is not SRR dir. Cant get version
+[ 768] SRR: get called not on 'readyToUse' repo: 
+[ 769] SRR: Error getting isRegularFile value for 
+[ 770] SRR: set called not on 'readyToUse' repo: 
+[ 771] SRR: dir 
+[ 772] SRR: collapse: error getting entity for 
+[ 773]  for record length: 
+[ 774] SRR: invalid record length: 
+[ 775] SRR: Error creating rootDir at 
+[ 776] SRR: Файл не открыт у репозитория у которого вызван trash()
+[ 777] SRR: get 0 record length. File was changes or there bug in SRR
+[ 778] Error on collapse final saving: 
+[ 779] SRR: insert position: cant find position for 
+[ 780] Error seeking to partly rollout collapse. Errno = 
+[ 781] Unavailable For Legal Reasons
+[ 782] Upgrade Required
+[ 783] Unprocessable Entity
+[ 784] Found
+[ 785] Accepted
+[ 786] Insufficient Storage
+[ 787] IM Used
+[ 788] Unauthorized
+[ 789] Created
+[ 790] Loop Detected
+[ 791] Multi-Status
+[ 792] Precondition Required
+[ 793] Length Required
+[ 794] Not Acceptable
+[ 795] Already Reported
+[ 796] HTTP Version Not Supported
+[ 797] Unsupported Media Type
+[ 798] Precondition Failed
+[ 799] Request Header Fields Too Large
+[ 800] Proxy Authentication Required
+[ 801] Not Extended
+[ 802] Request Timeout
+[ 803] Gone
+[ 804] Gateway Timeout
+[ 805] Not Implemented
+[ 806] Method Not Allowed
+[ 807] Not Modified
+[ 808] Bad Request
+[ 809] Processing
+[ 810] Forbidden
+[ 811] AccountRelatable: go to setAccount with 
+[ 812] AccountRelatable: resetAccount called
+[ 813] ) on state 
+[ 814] AccountRelatable: misuse of setAccount(
+[ 815] Storage: Error removing user dir 
+[ 816] Cleanable: Start clean
+[ 817] Новый конфиг имеет версию меты ниже, чем та по которой
+[ 818]  без предварительного обновления Metainfo
+[ 819] Время обновления еще не настало
+[ 820] Attempt to write over emergency mode
+[ 821] getConfig() -> 
+[ 822] Версия загруженного конфига 
+[ 823]  ; config:
+[ 824] dead
+[ 825] versionsInfo не найден, считаем что текущий конфиг не dead/emergency
+[ 826] saveNew(metaAndData:)
+[ 827]  он должен был быть загружен.
+[ 828] Загруженного конфига нет, берем из бандла
+[ 829] Был тригер early update, нужно обновить конфиг
+[ 830] emergency
+[ 831] Конфиг недавно (
+[ 832] Новая мета должна иметь версию выше чем та, что хранится локально
+[ 833] Версия Metadata в бандле не совпадает с версией конфига
+[ 834] Конфиг текущей версии meta (
+[ 835] Активен режим emergency, игнорируем обновление конфига
+[ 836] Вероятно, API missuse. Meta должна быть сохранена перед
+[ 837] Загруженный конфиг актуален по версии Metadata
+[ 838] saveNew(configAndData:)
+[ 839]  что выше чем у загруженной Metadata 
+[ 840] Версия Metadata выше чем версия конфига, нужно обновление конфига
+[ 841] triggerEarlyUpdate()
+[ 842] Настало время обновления по retry. now time 
+[ 843] Текущая metadata версии 
+[ 844] [NCOD] host[
+[ 845] [NCOD] request to host[
+[ 846] ]: 
+[ 847] ]: failed: 
+[ 848] Ошибка получения старого значения. Скорее всего был изменен тип
+[ 849] Boundary-
+[ 850] --
+
+[ 851] ;charset=
+[ 852] 
+--
+[ 853] NotifierImplementation: notification stream type mismatch.
+[ 854] , requested: 
+[ 855]  Expected 
+[ 856]  The same key is being subscribed/notified with different Value types.
+[ 857] ChunkedData: index resolution failed: position=
+[ 858] ChunkedData: subscript out of bounds: position=
+[ 859] File exists at place for dir creating: 
+[ 860] Реализация очень наивная, поэтому используем только в задуманном tls режиме
+[ 861] http/1.1
+[ 862] 📶🔄 Data Receiving Update: 
+[ 863] Error decodign string. Supported encoding - utf8. Base64 of data: 
+[ 864] Значение было использовано до готовности к использованию
+[ 865] Migration: Value of type int is used as Float
+[ 866] AcceptableValue: Error in code, for .int() another method with FixedWidthInteger constraint
+[ 867] AcceptableValue: Error in code, for .secureCoding() another method with NSSecureCoding constraint
+[ 868] Сессия была инвалидирована в ручном режиме
+[ 869] MPStorage: names of value must not containt '.': 
+[ 870] MPNetworking.MitigatorNetworkingQueue
+[ 871] DataProtocol+writeAtomic
+[ 872] Error creating tmp file at: 
+[ 873] Failed to remove tmp file in defer: 
+[ 874] Error opening file at 
+[ 875] [DiskManager]
+[ 876] [MPStorage]
+[ 877] emergency_time
+[ 878] crl_certificates
+[ 879] config_url
+[ 880] normal_time
+[ 881] pins
+[ 882] SberTLS_v2.Metadata.Valid(configRemoteURL: 
+[ 883] rootCert: 
+[ 884] , crlCertificates: 
+[ 885] meta_version
+[ 886] SberTLS_v2.Config.Valid(trustedCertificates: 
+[ 887] Скипаем trustedCertificate, так как он не преобразовывается в SecCertificate: 
+[ 888] iPhone 17
+[ 889] iPhone8,1
+[ 890] iPhone10,2
+[ 891] iPhone 12 Pro
+[ 892] iPhone 15
+[ 893] iPhone10,3
+[ 894] iPhone17,2
+[ 895] iPhone10,5
+[ 896] iPhone9,1
+[ 897] iPod 2G
+[ 898] iPhone 8
+[ 899] XCTestConfigurationFilePath
+[ 900] iPhone X
+[ 901] hw.machine
+[ 902] iPhone9,2
+[ 903] iPhone12,1
+[ 904] iPhone8,4
+[ 905] iPhone8,2
+[ 906] iPhone14,3
+[ 907] Simulator
+[ 908] iPhone17,1
+[ 909] iPod5,1
+[ 910] iPhone15,5
+[ 911] iPhone14,7
+[ 912] iPhone7,1
+[ 913] iPhone17,3
+[ 914] iPhone 13 Pro Max
+[ 915] iPhone 15 Pro Max
+[ 916] iPhone14,8
+[ 917] iPhone18,4
+[ 918] iPhone 5S CDMA
+[ 919] iPhone 13 Pro
+[ 920] iPod3,1
+[ 921] iPhone 6S Plus
+[ 922] arm64
+[ 923] 0.0
+[ 924] iPhone18,1
+[ 925] iPhone 5S GSM
+[ 926] iPhone7,2
+[ 927] iPhone12,5
+[ 928] iPhone9,4
+[ 929] iPhone 13
+[ 930] iPod4,1
+[ 931] iPhone 17 Pro
+[ 932] iPhone13,3
+[ 933] iPhone 14 Pro Max
+[ 934] iPhone13,4
+[ 935] iPhone10,1
+[ 936] iPhone10,6
+[ 937] iPhone 11 Pro
+[ 938] iPhone 6
+[ 939] iPod 7G
+[ 940] iPhone XR
+[ 941] iPod7,1
+[ 942] iPhone15,2
+[ 943] iPod 6G
+[ 944] iPhone 11
+[ 945] iPhone 13 Mini
+[ 946] AppiumUITest
+[ 947] MMM dd HH:mm:ss yyyy ZZZ
+[ 948] connect4G
+[ 949] UNKNOWN
+[ 950] connect5G
+[ 951] ETHERNET
+[ 952] WIFI
+[ 953] connect2G
+[ 954] CELLULAR
+[ 955] 5g
+[ 956] /bin/bash
+[ 957] /Applications/Cydia.app
+[ 958] r
+[ 959] private/var/mobile/Containers/Data/Application/Cydia
+[ 960] /Library/MobileSubstrate/MobileSubstrate.dylib
+[ 961] .dylib
+[ 962] SBOLUUID
+[ 963] SBOLPinCode
+[ 964] Unknown case
+[ 965] crimea
+[ 966] __SCOPED__
+[ 967] tap
+[ 968] chevron.right
+[ 969] chevron.left
+[ 970] square.and.arrow.up
+[ 971] init(coder:) has not been implemented
+[ 972] tiff
+[ 973] bmp
+[ 974] about
+[ 975] png
+[ 976] database
+[ 977] CallDirectoryHandler
+[ 978] .callerId
