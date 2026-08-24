@@ -87,3 +87,57 @@ Every "obvious" framing was exhaustively tested and ruled out (see
 - PNG-LSB mode exists (`Options.PNGLSBStub`) — future builds may move packs
   into image assets; detection: catalog Data assets + `Was passed not png`
   log strings.
+
+## RUNTIME CRACK (2026-08-24, via `tweak/` fishhook dump on roothide device)
+
+The fishhook tweak captured the entire crypto flow on first launch. Findings
+that close every open item:
+
+### The SberArchive layer does NOT use PBKDF/CCCrypt one-shot for packs
+
+`CCKeyDerivationPBKDF` was **never called** during pack unpacking — the static
+analysis path (PBKDF2 10k rounds) belongs to a *different* consumer. The pack
+stream uses `CCCryptorCreate(op, AES, CBC, opts=0 /*no PKCS7*/)`, created in
+pairs (op=0 encrypt + op=1 decrypt) sharing one key, per session IV:
+
+```
+key = 770943123f951992846fd0f165c3130d7f8633e6d781281eb33041751b145299  (AES-256)
+IV  = 71a421c88a9904311a5f92a27eda8380 / d93ce7448c6fd6db4406abedb9ddd10e …
+```
+
+The key does not appear in any pack file and no PBKDF ran ⇒ derived via
+**CryptoKit** (SHA-256/HKDF — invisible to CommonCrypto hooks). Blocks are fed
+4 096 B at a time (the 0x1000 `swift_slowAlloc` buffer seen statically).
+
+### The decrypted pack is a GRDB database image ("T-DB" magic)
+
+`artifacts/pack_decrypted_head_64k.bin` — decrypted stream of the main app's
+Assets.car Data-asset pack (`products_responsive_release.fvr`, 73 MB):
+
+```
++0x00  u64 0, u64 0xef78, "T-DB", u16 0x14, u16 1, "AAAA" …
+       then "Metadata" + class table registry:
+       class_ArticleAttachmentDBO, class_MessageDBO, class_ConversationDBO,
+       class_PaymentDBO, class_MoneyRequestDBO, class_SBPPaymentDBO,
+       class_Crowdfunding*DBO, class_MessengerUserDBO, …
+```
+
+i.e. the pack ships the **schema/database image of the in-app messenger**
+(chat banking), streamed-decrypted into the app container at launch.
+
+### The CCCrypt one-shot layer = telemetry + config
+
+Separate `CCCrypt` one-shot calls (16-byte keys = AES-128) handle small
+payloads; decrypted outputs observed:
+- `1f 8b 08 …` — **gzip** (why raw decompression on disk files failed:
+  gzip-**after**-AES in memory),
+- protobuf blobs containing `"ru_BY"` and `"17.7.0"` — the FP fingerprint
+  report (findings/03) is protobuf, gzip'd, then AES'd in transit.
+
+### Bottom line
+
+Pack confidentiality = one AES-256 key derived at runtime via CryptoKit; with
+the fishhook dump the full plaintext stream is recovered directly
+(`cryptor-*-dec.bin`), and the static artifacts can now be re-keyed offline
+once the CryptoKit derivation (SHA-256 over the 32-byte header hash +
+packPassword is the prime candidate) is confirmed.

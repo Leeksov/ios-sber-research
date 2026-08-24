@@ -1,0 +1,10 @@
+Package: ru.research.sberpackdump
+Name: SberPackDump
+Description: Runtime CommonCrypto tracer for SberArchive pack research.
+Maintainer: research
+Author: research
+Section: Tweaks
+Depends: firmware (>= 15.0)
+Architecture: iphoneos-arm64e
+Version: 0.0.1
+Installed-Size: 76

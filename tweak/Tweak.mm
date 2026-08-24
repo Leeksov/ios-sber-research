@@ -32,13 +32,8 @@ static NSString *DumpDir(void) {
     static NSString *dir;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        NSURL *group = [[NSFileManager defaultManager]
-            containerURLForSecurityApplicationGroupIdentifier:@"group.org.acc.help"];
-        if (group) {
-            dir = [group.path stringByAppendingPathComponent:@"sberpackdump"];
-        } else {
-            dir = [NSTemporaryDirectory() stringByAppendingPathComponent:@"sberpackdump"];
-        }
+        // per-process Documents dir (works for the app and every extension)
+        dir = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/sberpackdump"];
         [[NSFileManager defaultManager] createDirectoryAtPath:dir
                                   withIntermediateDirectories:YES attributes:nil error:nil];
         g_dir = dir;
@@ -93,9 +88,7 @@ static void StreamsFor(CCCryptorRef ref, FILE **enc, FILE **dec) {
             [NSString stringWithFormat:@"cryptor-%p", ref]];
         FILE *e = fopen([[base stringByAppendingString:@"-enc.bin"] fileSystemRepresentation], "wb");
         FILE *d = fopen([[base stringByAppendingString:@"-dec.bin"] fileSystemRepresentation], "wb");
-        v = [NSValue valueWithPointer:(void *)(uintptr_t)((uintptr_t)e | ((uintptr_t)d << 32))];
-        // store two pointers via a small heap struct instead
-        void **pair = malloc(2 * sizeof(void *));
+        void **pair = (void **)malloc(2 * sizeof(void *));
         pair[0] = e; pair[1] = d;
         g_streams[@((uintptr_t)ref)] = [NSValue valueWithPointer:pair];
         *enc = e; *dec = d;
