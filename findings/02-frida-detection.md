@@ -71,3 +71,29 @@ return false;
 - Emulator detection (metric 12 `Emulator` → `isMainFontUsed`, `0x1077b186c`) is a
   **stub on iOS**: `return [NSNumber numberWithInt:0]` — active only in the Android
   build of the same SDK.
+
+## RUNTIME VERIFICATION (2026-08-24, roothide device, extended fishhook)
+
+One full app session traced (`artifacts/rasp_runtime_log.txt`, 6.5 k lines) with
+hooks on sysctl/dlopen/dyld/task/fopen/exit/abort:
+
+- **Kill switch: NONE.** `exit`/`abort` — 0 calls with a tweak, ElleKit and the
+  full roothide stack loaded. Telemetry-only enforcement confirmed empirically.
+- **Jailbreak probes fire live** exactly as reversed: `/bin/bash`, `/etc/apt`,
+  cydia/sileo/electra/undecimus lists, `/jb/*`, `/usr/lib/TweakInject` — every
+  one is a rootful path, **all return NULL on roothide** ⇒ `Compromised` bitmask
+  stays clean. Rootless gap empirically confirmed.
+- **dyld scan sees everything** (`.jbroot-…/usr/lib/libellekit.dylib`,
+  `libroothide.dylib`, `TweakInject/sberpackdump.dylib`) but only matches the
+  substring `frida` ⇒ a custom-named dylib passes.
+- `task_swap_exception_ports(mask=0x104e)` — EXC_BREAKPOINT|EXC_BAD_ACCESS|
+  EXC_CRASH handler installed (crash-handler/anti-debug hybrid), no local kill.
+- `sysctl(KERN_PROC…)` P_TRACED checks run repeatedly during the session.
+- InjectionIII / `/var/jb` probes: **not executed** in this session (the
+  pool-strings layer stays dormant).
+
+Static companion: the previously untraced "Checks" layer is
+`sub_104775C10` (variable `AllowedACvgZ` — the dylib **allow-list**) which
+drives `sub_11262B000` (image enumerator with callback) and
+`sub_11262B57C` (exception-port installer) — found via xrefs from the
+`_dyld_image_count` / `task_swap_exception_ports` imports.

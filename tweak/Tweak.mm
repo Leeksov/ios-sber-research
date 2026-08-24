@@ -198,12 +198,43 @@ static CCCryptorStatus hook_CCCrypt(CCOperation op, CCAlgorithm alg, CCOptions o
     return r;
 }
 
+
+// forward decls (definitions appended below)
+static int hook_sysctl(int *, u_int, void *, size_t *, void *, size_t);
+static void *hook_dlopen(const char *, int);
+static uint32_t hook_dyld_image_count(void);
+static const char *hook_dyld_get_image_name(uint32_t);
+static kern_return_t hook_task_swap_exception_ports(mach_port_t, exception_mask_t, mach_port_t, exception_behavior_t, thread_state_flavor_t, exception_mask_t *, mach_msg_type_number_t *, exception_handler_array_t, exception_behavior_array_t, thread_state_flavor_array_t);
+static FILE *hook_fopen(const char *, const char *);
+static void hook_exit(int) __attribute__((noreturn));
+static void hook_abort(void);
+
+static int (*orig_sysctl)(int *, u_int, void *, size_t *, void *, size_t);
+static void *(*orig_dlopen)(const char *, int);
+static uint32_t (*orig_dyld_image_count)(void);
+static const char *(*orig_dyld_get_image_name)(uint32_t);
+static kern_return_t (*orig_task_swap_exception_ports)(mach_port_t, exception_mask_t, mach_port_t, exception_behavior_t, thread_state_flavor_t, exception_mask_t *, mach_msg_type_number_t *, exception_handler_array_t, exception_behavior_array_t, thread_state_flavor_array_t);
+static FILE *(*orig_fopen)(const char *, const char *);
+static void (*orig_exit)(int);
+static void (*orig_abort)(void);
+
+#include <sys/sysctl.h>
+#include <mach/mach.h>
+
 __attribute__((constructor))
 static void init(void) {
     g_lock = [[NSLock alloc] init];
     g_streams = [NSMutableDictionary new];
 
     struct rebinding r[] = {
+        {"sysctl",                   (void *)hook_sysctl,                   (void **)&orig_sysctl},
+        {"dlopen",                   (void *)hook_dlopen,                   (void **)&orig_dlopen},
+        {"_dyld_image_count",        (void *)hook_dyld_image_count,         (void **)&orig_dyld_image_count},
+        {"_dyld_get_image_name",     (void *)hook_dyld_get_image_name,      (void **)&orig_dyld_get_image_name},
+        {"task_swap_exception_ports",(void *)hook_task_swap_exception_ports,(void **)&orig_task_swap_exception_ports},
+        {"fopen",                    (void *)hook_fopen,                    (void **)&orig_fopen},
+        {"exit",                     (void *)hook_exit,                     (void **)&orig_exit},
+        {"abort",                    (void *)hook_abort,                    (void **)&orig_abort},
         {"CCCryptorCreate",   (void *)hook_CCCryptorCreate,   (void **)&orig_CCCryptorCreate},
         {"CCCryptorUpdate",   (void *)hook_CCCryptorUpdate,   (void **)&orig_CCCryptorUpdate},
         {"CCCryptorFinal",    (void *)hook_CCCryptorFinal,    (void **)&orig_CCCryptorFinal},
@@ -214,4 +245,74 @@ static void init(void) {
     int failed = rebind_symbols(r, sizeof(r) / sizeof(r[0]));
     Log(@"loaded into %@ (pid %d), rebind failed=%d, dumping to %@",
         [[NSBundle mainBundle] bundleIdentifier], getpid(), failed, DumpDir());
+}
+
+// ==========================================================================
+// RASP-primitive tracing layer
+// ==========================================================================
+#include <sys/sysctl.h>
+#include <mach/mach.h>
+
+static int hook_sysctl(int *name, u_int namelen, void *oldp, size_t *oldlenp,
+                       void *newp, size_t newlen) {
+    int r = orig_sysctl(name, namelen, oldp, oldlenp, newp, newlen);
+    if (namelen >= 2 && name[0] == CTL_KERN && name[1] == KERN_PROC) {
+        Log(@"sysctl KERN_PROC name=%d.%d.%d len=%u → traced (P_TRACED check?)",
+            name[0], name[1], namelen > 2 ? name[2] : -1, namelen);
+    }
+    return r;
+}
+
+static void *hook_dlopen(const char *path, int mode) {
+    Log(@"dlopen(\"%s\", %#x) backtrace-check", path ?: "(null)", mode);
+    return orig_dlopen(path, mode);
+}
+
+static uint32_t hook_dyld_image_count(void) {
+    uint32_t n = orig_dyld_image_count();
+    Log(@"_dyld_image_count() = %u", n);
+    return n;
+}
+
+static const char *hook_dyld_get_image_name(uint32_t idx) {
+    const char *n = orig_dyld_get_image_name(idx);
+    if (n) Log(@"_dyld_get_image_name(%u) = %s", idx, n);
+    return n;
+}
+
+static kern_return_t hook_task_swap_exception_ports(mach_port_t task, exception_mask_t mask,
+    mach_port_t port, exception_behavior_t behavior, thread_state_flavor_t flavor,
+    exception_mask_t *masks, mach_msg_type_number_t *cnt, exception_handler_array_t handlers,
+    exception_behavior_array_t behaviors, thread_state_flavor_array_t flavors) {
+    Log(@"task_swap_exception_ports task=%x mask=%#x behavior=%d flavor=%d — %s",
+        task, mask, behavior, flavor,
+        (mask & 0x40) ? "EXC_BREAKPOINT: anti-debug or crash-handler" : "crash-handler");
+    return orig_task_swap_exception_ports(task, mask, port, behavior, flavor,
+                                           masks, cnt, handlers, behaviors, flavors);
+}
+
+static FILE *hook_fopen(const char *path, const char *mode) {
+    if (path) {
+        const char *markers[] = {"cydia", "Cydia", "substrate", "Substrate", "sileo",
+                                 "jailbreak", "checkra1n", "palera1n", "frida", "Frida",
+                                 "TweakInject", "/jb/", "/var/jb", "InjectionIII",
+                                 "undecimus", "electra", "/etc/apt", "/bin/bash", 0};
+        for (int i = 0; markers[i]; i++)
+            if (strstr(path, markers[i])) { Log(@"fopen(\"%s\",\"%s\") ← RASP PROBE", path, mode); break; }
+    }
+    return orig_fopen(path, mode);
+}
+
+static void hook_exit(int code) {
+    Log(@"*** exit(%d) CALLED — kill switch? ***", code);
+    Log(@"backtrace: %@", [NSThread callStackSymbols]);
+    orig_exit(code);
+    __builtin_unreachable();
+}
+
+static void hook_abort(void) {
+    Log(@"*** abort() CALLED — kill switch? ***");
+    Log(@"backtrace: %@", [NSThread callStackSymbols]);
+    orig_abort();
+    __builtin_unreachable();
 }
