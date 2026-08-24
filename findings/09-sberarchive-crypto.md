@@ -110,3 +110,48 @@ encrypted pack (`.fvr` + split part) ships inside the .app — per-build seeded
 names make blind CDN fetching infeasible, and no URL pointers exist inside the
 JSON. Artifact saved at `cdn/finobligations_app_beta.json` (last-modified
 2026-05-08 — the pipeline is still maintained).
+
+## Update: where the MAIN binary loads its pack from (2026-08-24)
+
+Resolved — **no CDN download for the pack at all**: the main binary ships its
+SberArchive pack **inside `Assets.car` as a Data asset**:
+
+```
+assetutil --info Assets.car  →  AssetType: Data, Name: "products_responsive_release.fvr"
+NSDataAsset(name: "products_responsive_release.fvr", bundle:)  →  1 416 bytes
+```
+
+(Main-binary bootstrap: `sub_112604768` →
+`[LendupListenyouTransact createWithPackPassword:sendAnalytics:]` with the
+**same build-global password** `tA06KRWEoouJQNapuTEKDZu4W…`, then the
+completion block runs `initializeTextBundles` = `sub_1126048A8`.)
+
+Structure of the extracted asset (artifact
+`artifacts/main_products_responsive_release.fvr.bin`):
+
+```
++0x00  32 B  random-looking (presumed IV[16]‖salt[8] + 8 B)
++0x20  u64   0x045F4AD4 = 73 353 940   ← decompressed size (matches open()'s UInt64)
++0x28  4 B   01 01 01 01              ← flags/version
++0x2C  …     high-entropy body
++0x588-8     low-entropy 8-byte tail
+```
+
+Same family as the 118-B extension manifest (`u64 size` at `+0x20`). Direct
+AES-256-CBC with PBKDF2(password, salt-in-file) does **not** fit either file
+(remainder not block-aligned / no printable plaintext across all header-offset
+combinations) — the split-mode piece chain (`PNGMFileReader` /
+`MultipleSource`, plus the Apple `compression_stream` layer) applies an
+additional transform before/instead of the plain CBC path. Still open.
+
+### Can packs hide in PNG assets? (user hypothesis — supported)
+
+Yes — the framework explicitly supports it: pool strings include
+`InAssetsAsImage`, `PNGLSB: error vImageBuffer_InitWithCGImage`,
+`PNGMFileReader: file not opened`, `Was passed not png`,
+`Can't be more than 11 in usable`, `tEXtDescription`, and
+`Options.PNGLSBStub` on `UnarchiveContext`. I.e. an archive part can be a PNG
+image asset in the same `Assets.car`, carrying payload in LSB pixels / tEXt.
+This build's catalog carries only one Data asset (the .fvr) — the split part
+(`turnout_…`, 1.18 MB) ships as a loose file in the push extension and is
+presumably re-packed per module for the main app.
