@@ -53,9 +53,29 @@ Standard asset catalog. The SberArchive/PNG-LSB module payloads described in 07
 are fetched from the CDN (`gf3iobp0oy.a.trbcdn.net`), not bundled here; Assets.car
 is worth a sweep for unusually large PNGs when hunting stego payloads.
 
+## `PushNotificationsContentExtension.appex` — encrypted push-UI packs
+
+Two high-entropy resources ship next to the extension binary (names not
+referenced anywhere in plaintext — runtime-decoded from the extension's own rpl
+pool, which has its own `"rpl: Strings not inited"` copy):
+
+| File | Size | Entropy | Reading |
+|---|---|---|---|
+| `products_responsive_release.fvr` | 118 B | 6.42 | encrypted **manifest**: first 0x20 B random (salt/nonce?), `+0x20` u64 LE `0x15E9B5` = 1 440 501 (plaintext size of the payload below), rest ciphertext |
+| `turnout_urinogenous_plastin` | 1 183 488 B | **8.000** | AES-class encrypted payload (flat IC for all keylens — no repeating XOR) |
+
+Interpretation: a **SberArchive pack** (07) carrying the rich-push web UI —
+the extension renders notifications through `MPWebViewController`, and pool #1
+strings list web-widget vocabulary (`responsive`, `products`, `carousel`,
+`button`, …). The name `turnout_urinogenous_plastin` is the same word-salad
+obfuscation family as the class names. Decryption requires the runtime
+`packPassword` (`PNTExtensionsResourcesPreparer`) — not recoverable statically
+from these files alone.
+
 ## Other bundle items
 
 - `PlugIns/PushNotifications{Service,Content}Extension.appex` — push pipelines
-  (SBPushKit per pool strings).
+  (SBPushKit per pool strings); Content extension also carries the `BluePill`
+  module (`BPL*` classes).
 - ~20 `.nib` files for the legacy news/agreement screens.
 - `privacy-policy.pdf`, `ru.lproj`/`en.lproj` localization.
