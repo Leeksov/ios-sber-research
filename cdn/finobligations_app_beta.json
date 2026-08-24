@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "defaultLanguage": "en",
+  "texts": {
+    "1_year": {
+      "ru": "1 год",
+      "en": "1 year"
+    },
+    "2_years": {
+      "ru": "2 года",
+      "en": "2 years"
+    },
+    "3_years": {
+      "ru": "3 года",
+      "en": "3 years"
+    },
+    "4_years": {
+      "ru": "4 года",
+      "en": "4 years"
+    },
+    "5_years": {
+      "ru": "5 лет",
+      "en": "5 years"
+    },
+    "6_years": {
+      "ru": "6 лет",
+      "en": "6 years"
+    },
+    "7_years": {
+      "ru": "7 лет",
+      "en": "7 years"
+    },
+    "8_years": {
+      "ru": "8 лет",
+      "en": "8 years"
+    },
+    "vehicle": {
+      "ru": "Авто",
+      "en": "Vehicle"
+    },
+    "analytics": {
+      "ru": "Аналитика",
+      "en": "Analytics"
+    },
+    "basic_expenses": {
+      "ru": "Базовые расходы",
+      "en": "Basic expenses"
+    },
+    "closest_payments": {
+      "ru": "Ближайшие расходы",
+      "en": "Closest payments"
+    },
+    "currency": {
+      "ru": "Валюта",
+      "en": "Currency"
+    },
+    "entered": {
+      "ru": "Внесено",
+      "en": "Entered"
+    },
+    "total_liabilities_count": {
+      "ru": "Всего обязательств:",
+      "en": "Total liabilities:"
+    },
+    "push_notifications": {
+      "ru": "Всплывающие уведомления",
+      "en": "PUSH notifications"
+    },
+    "you_can_plan_for_big_expenses": {
+      "ru": "Вы можете планировать большие расходы",
+      "en": "You can plan for big expenses"
+    },
+    "are_you_sure_you_want_to_delete_all_information": {
+      "ru": "Вы уверены, что хотите удалить всю информацию?",
+      "en": "Are you sure you want to delete all information?"
+    },
+    "are_you_sure_you_want_to_delete_all_previously_filled_in_information": {
+      "ru": "Вы уверены, что хотите удалить всю, ранее заполненную информацию?",
+      "en": "Are you sure you want to delete all previously filled in information?"
+    },
+    "are_you_sure_you_want_to_delete_the_commitment": {
+      "ru": "Вы уверены, что хотите удалить обязательство?",
+      "en": "Are you sure you want to delete the commitment?"
+    },
+    "are_you_sure_you_want_to_delete_the_photo": {
+      "ru": "Вы уверены, что хотите удалить фотографию?",
+      "en": "Are you sure you want to delete the photo?"
+    },
+    "select_currency": {
+      "ru": "Выберите валюту",
+      "en": "Select currency"
+    },
+    "select_an_expense_category": {
+      "ru": "Выберите категорию расходов",
+      "en": "Select an expense category"
+    },
+    "select_contact": {
+      "ru": "Выберите контакт",
+      "en": "Select contact"
+    },
+    "select_a_location_on_the_map": {
+      "ru": "Выберите место на карте",
+      "en": "Select a location on the map"
+    },
+    "select_the_loan_term": {
+      "ru": "Выберите срок кредита",
+      "en": "Select the loan term"
+    },
+    "select_from_gallery": {
+      "ru": "Выбрать из галереи",
+      "en": "Select from gallery"
+    },
+    "main": {
+      "ru": "Главная",
+      "en": "Main"
+    },
+    "annual_percentage": {
+      "ru": "Годовой процент",
+      "en": "Annual percentage"
+    },
+    "date": {
+      "ru": "Дата",
+      "en": "Date"
+    },
+    "monthly_payment_date": {
+      "ru": "Дата ежемесячного платежа",
+      "en": "Monthly payment date"
+    },
+    "maturity_date": {
+      "ru": "Дата погашения",
+      "en": "Maturity date"
+    },
+    "children": {
+      "ru": "Дети",
+      "en": "Children"
+    },
+    "add": {
+      "ru": "Добавить",
+      "en": "Add"
+    },
+    "agreement": {
+      "ru": "Договор",
+      "en": "Agreement"
+    },
+    "us_dollar": {
+      "ru": "Доллар США",
+      "en": "US Dollar"
+    },
+    "additionally": {
+      "ru": "Дополнительно",
+      "en": "Additionally"
+    },
+    "access_to_bluetooth": {
+      "ru": "Доступ к Bluetooth",
+      "en": "Access to bluetooth"
+    },
+    "access_to_gallery": {
+      "ru": "Доступ к галерее",
+      "en": "Access to gallery"
+    },
+    "access_to_location": {
+      "ru": "Доступ к геопозиции",
+      "en": "Access to location"
+    },
+    "access_to_camera": {
+      "ru": "Доступ к камере",
+      "en": "Access to camera"
+    },
+    "access_to_contacts": {
+      "ru": "Доступ к контактам",
+      "en": "Access to contacts"
+    },
+    "access_to_photos": {
+      "ru": "Доступ к фото",
+      "en": "Access to photos"
+    },
+    "monthly_income": {
+      "ru": "Доход в месяц",
+      "en": "Monthly income"
+    },
+    "euro": {
+      "ru": "Евро",
+      "en": "Euro"
+    },
+    "pets": {
+      "ru": "Животные",
+      "en": "Pets"
+    },
+    "lender": {
+      "ru": "Заёмщик",
+      "en": "Lender"
+    },
+    "data_filling": {
+      "ru": "Заполнение данных",
+      "en": "Data filling"
+    },
+    "please_fill_in_the_required_fields": {
+      "ru": "Заполните обязательные поля",
+      "en": "Please fill in the required fields"
+    },
+    "notifications_will_be_displayed_here_to_confirm_the_fact": {
+      "ru": "Здесь будут отображаться уведомления для подтверждения фактов списания средств по обязательствам.",
+      "en": "Notifications will be displayed here to confirm the fact of funds being written off for obligations."
+    },
+    "it_is_empty_here_for_now": {
+      "ru": "Здесь пока пусто",
+      "en": "It's empty here for now"
+    },
+    "change_of_obligations": {
+      "ru": "Изменение обязательств",
+      "en": "Change of obligations"
+    },
+    "usage_of": {
+      "ru": "Использование ",
+      "en": "Usage of"
+    },
+    "totals_for_the_obligation": {
+      "ru": "Итоги по обязательству",
+      "en": "Totals for the obligation"
+    },
+    "calendar": {
+      "ru": "Календарь",
+      "en": "Calendar"
+    },
+    "category": {
+      "ru": "Категория",
+      "en": "Category"
+    },
+    "apartment": {
+      "ru": "Квартира",
+      "en": "Apartment"
+    },
+    "credit": {
+      "ru": "Кредит",
+      "en": "Credit"
+    },
+    "of_credit": {
+      "ru": "кредита",
+      "en": "of credit"
+    },
+    "loans_and_liabilities": {
+      "ru": "Кредиты и обязательства",
+      "en": "Loans and liabilities"
+    },
+    "manager": {
+      "ru": "Менеджер",
+      "en": "Manager"
+    },
+    "location_on_the_map": {
+      "ru": "Место на карте",
+      "en": "Location on the map"
+    },
+    "my_income_per_month": {
+      "ru": "Мой доход в месяц",
+      "en": "My income per month"
+    },
+    "in_the_amount_of": {
+      "ru": "на сумму",
+      "en": "in the amount of"
+    },
+    "settings": {
+      "ru": "Настройки",
+      "en": "Settings"
+    },
+    "start_using": {
+      "ru": "Начать пользоваться",
+      "en": "Start using"
+    },
+    "do_not_plan_on_making_any_new_commitments_in_the_next_48_months": {
+      "ru": "Не планируйте новых обязательств в ближайшие 48 месяцев.",
+      "en": "Don't plan on making any new commitments in the next 48 months."
+    },
+    "could_not_recognize_you": {
+      "ru": "Не смогли вас узнать",
+      "en": "Couldn't recognize you"
+    },
+    "unconfirmed_withdrawals": {
+      "ru": "Неподтверждённые списания",
+      "en": "Unconfirmed withdrawals"
+    },
+    "new_commitment": {
+      "ru": "Новое обязательство",
+      "en": "New commitment"
+    },
+    "new_expense": {
+      "ru": "Новый расход",
+      "en": "New expense"
+    },
+    "total_amount_of_liabilities": {
+      "ru": "Общая сумма обязательств",
+      "en": "Total amount of liabilities"
+    },
+    "required_fields": {
+      "ru": "Обязательные поля",
+      "en": "Required fields"
+    },
+    "optimal_financial_load": {
+      "ru": "Оптимальная финансовая нагрузка",
+      "en": "Optimal financial load"
+    },
+    "left": {
+      "ru": "Осталось",
+      "en": "Left"
+    },
+    "cancel": {
+      "ru": "Отмена",
+      "en": "Cancel"
+    },
+    "clear_all": {
+      "ru": "Очистить всё",
+      "en": "Clear all"
+    },
+    "to_notifications": {
+      "ru": "Перейти в уведомления",
+      "en": "To notifications"
+    },
+    "proceed_to_filling_in_data": {
+      "ru": "Перейти к заполнению данных",
+      "en": "Proceed to filling in data"
+    },
+    "print_report": {
+      "ru": "Печать отчёта",
+      "en": "Print report"
+    },
+    "plan_your_expenses_and_control_your_obligations": {
+      "ru": "Планируйте расходы и контролируйте обязательства",
+      "en": "Plan your expenses and control your obligations"
+    },
+    "repeat_search": {
+      "ru": "Повторить поиск",
+      "en": "Repeat search"
+    },
+    "confirm_the_withdrawal_of_funds_before_the_end_of_the_current_month_so": {
+      "ru": "Подтвердите списание средств до конца текущего месяца, чтобы приложение могло правильно рассчитывать аналитику",
+      "en": "Confirm the withdrawal of funds before the end of the current month so that the application can calculate analytics correctly"
+    },
+    "confirm_the_fact_of_withdrawal_on_liabilities": {
+      "ru": "Подтвердите факт списания по обязательствам",
+      "en": "Confirm the fact of withdrawal on liabilities"
+    },
+    "confirm_the_fact_of_writing_off_funds_for_the_obligation": {
+      "ru": "Подтвердите факт списания средств по обязательству",
+      "en": "Confirm the fact of writing off funds for the obligation"
+    },
+    "confirm": {
+      "ru": "Подтверждаю",
+      "en": "Confirm"
+    },
+    "confirmation_the_fact_of_withdrawal_on_liabilities": {
+      "ru": "Подтверждение факта списания",
+      "en": "Confirmation the fact of withdrawal on liabilities"
+    },
+    "confirmed_withdrawals": {
+      "ru": "Подтверждённые списания",
+      "en": "Confirmed withdrawals"
+    },
+    "printers_search": {
+      "ru": "Поиск принтеров",
+      "en": "Printers search"
+    },
+    "have_not_paid_yet": {
+      "ru": "Пока не оплатил",
+      "en": "Haven't paid yet"
+    },
+    "privacy_policy": {
+      "ru": "Политика конфиденциальности",
+      "en": "Privacy policy"
+    },
+    "try_again": {
+      "ru": "Попробовать ещё раз",
+      "en": "Try again"
+    },
+    "please_try_again_or_reset_all_settings": {
+      "ru": "Попробуйте ещё раз или сбросьте все настройки. При сбросе настроек вся информация будет удалена.",
+      "en": "Please try again or reset all settings. Resetting all settings will delete all information."
+    },
+    "welcome_to_our_application": {
+      "ru": "Приветствуем Вас в нашем приложении!",
+      "en": "Welcome to our application!"
+    },
+    "printer_not_found": {
+      "ru": "Принтер не найден",
+      "en": "Printer not found"
+    },
+    "check_the_availability_of_the_printer_device_and_try_again": {
+      "ru": "Проверьте доступность устройства Принтер и повторите попытку",
+      "en": "Check the availability of the Printer device and try again."
+    },
+    "percents": {
+      "ru": "Процент",
+      "en": "Percents"
+    },
+    "push_notifications_will_remind_you_about_the_payment_date": {
+      "ru": "Пуш-уведомления напомнят о дате платежа",
+      "en": "Push notifications will remind you about the payment date"
+    },
+    "of_one_time_loan": {
+      "ru": "разового заёма",
+      "en": "of one time loan"
+    },
+    "one_time_loan": {
+      "ru": "Разовый заём",
+      "en": "One time loan"
+    },
+    "planned_funds": {
+      "ru": "Распланированные средства",
+      "en": "Planned funds"
+    },
+    "consider_refinancing_your_loans": {
+      "ru": "Рассмотрите возможность рефинансирования кредитов.",
+      "en": "Consider refinancing your loans."
+    },
+    "installment": {
+      "ru": "Рассрочка",
+      "en": "Installment"
+    },
+    "of_installment": {
+      "ru": "рассрочки",
+      "en": "of installment"
+    },
+    "editing": {
+      "ru": "Редактирование",
+      "en": "Editing"
+    },
+    "edit": {
+      "ru": "Редактировать",
+      "en": "Edit"
+    },
+    "you_will_not_forget_with_us": {
+      "ru": "С нами не забудете!",
+      "en": "You won't forget with us!"
+    },
+    "reset_all_settings": {
+      "ru": "Сбросить все настройки",
+      "en": "Reset all settings"
+    },
+    "family": {
+      "ru": "Семья",
+      "en": "Family"
+    },
+    "serious_financial_burden": {
+      "ru": "Серьёзная финансовая нагрузка",
+      "en": "Serious financial burden"
+    },
+    "save": {
+      "ru": "Сохранить",
+      "en": "Save"
+    },
+    "deadline": {
+      "ru": "Срок",
+      "en": "Deadline"
+    },
+    "amount": {
+      "ru": "Сумма",
+      "en": "Amount"
+    },
+    "monthly_payment_amount": {
+      "ru": "Сумма ежемесячного платежа",
+      "en": "Monthly payment amount"
+    },
+    "amount_to_be_refunded": {
+      "ru": "Сумма к возврату",
+      "en": "Amount to be refunded"
+    },
+    "take_a_photo": {
+      "ru": "Сфотографировать",
+      "en": "Take a photo"
+    },
+    "notifications": {
+      "ru": "Уведомления",
+      "en": "Notifications"
+    },
+    "increased_financial_burden": {
+      "ru": "Увеличенная финансовая нагрузка",
+      "en": "Increased financial burden"
+    },
+    "a_confident_step_towards_financial_literacy": {
+      "ru": "Уверенный шаг к финансовой грамотности",
+      "en": "A confident step towards financial literacy"
+    },
+    "delete": {
+      "ru": "Удалить",
+      "en": "Delete"
+    },
+    "specified_date_of_expenditure_of_funds": {
+      "ru": "Указанная дата расхода средств",
+      "en": "Specified date of expenditure of funds"
+    },
+    "fixed_amount_per_month": {
+      "ru": "Фиксированная сумма в месяц",
+      "en": "Fixed amount per month"
+    },
+    "fixed_expenses": {
+      "ru": "Фиксированные расходы",
+      "en": "Fixed expenses"
+    }
+  }
+}

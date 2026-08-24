@@ -95,3 +95,18 @@ material and password needed for the payload are already known above.
   structure; content confidentiality rests entirely on the password.
 - Split parts + PNG-LSB stego + bundle replacement = solid anti-tamper for the
   *UI/module* layer, defeated by simply reading the password from the binary.
+
+## CDN check (2026-08-24)
+
+`https://gf3iobp0oy.a.trbcdn.net/finobligations/` is **live**:
+
+| Path | Status | Content |
+|---|---|---|
+| `app.json` / `app_alpha.json` / `app_beta.json` | 200, 15 500 B each (identical, MD5 `2118dd2a…`) | localization for the "financial obligations" web module: `{version:1, defaultLanguage:"en", texts:{…123 keys ru/en}}` — the strings for the encrypted push-UI widget |
+| `archiveHash.png`, `*.fvr`, `turnout_…`, `manifest*`, `content_s`, … | 404 | not served at this path |
+
+So the CDN carries the *text* layer of the module in the clear, while the
+encrypted pack (`.fvr` + split part) ships inside the .app — per-build seeded
+names make blind CDN fetching infeasible, and no URL pointers exist inside the
+JSON. Artifact saved at `cdn/finobligations_app_beta.json` (last-modified
+2026-05-08 — the pipeline is still maintained).
